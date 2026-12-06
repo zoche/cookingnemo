@@ -195,21 +195,22 @@
         .filter-bar {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.6rem;
-            margin-bottom: 2rem;
-            padding: 1rem;
-            background: var(--bg-card);
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+            padding: 0.65rem;
+            background: rgba(5, 11, 20, 0.45);
             border: 1px solid var(--border-color);
             border-radius: 6px;
             align-items: center;
         }
-        .filter-label {
-            color: var(--accent-gold);
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-right: 0.4rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+        .toc-filter-bar {
+            gap: 0.4rem;
+            margin-bottom: 1.1rem;
+            padding: 0.55rem;
+        }
+        .toc-filter-bar .filter-btn {
+            padding: 0.3rem 0.65rem;
+            font-size: 0.82rem;
         }
         .filter-btn {
             background: rgba(255, 255, 255, 0.04);
@@ -274,6 +275,12 @@
         <div class="container">
             <aside>
                 <h3>Inhaltsverzeichnis</h3>
+                <div class="filter-bar toc-filter-bar" id="recipe-filter-bar">
+                    <button type="button" class="filter-btn active" data-filter="all">Alle Rezepte</button>
+                    <button type="button" class="filter-btn" data-filter="veg">🌱 Vegetarisch</button>
+                    <button type="button" class="filter-btn" data-filter="spicy">🌶️ Scharf</button>
+                    <button type="button" class="filter-btn" data-filter="mild">Nicht scharf</button>
+                </div>
                 <ul>
                     <li><a href="#kapitel-1">1. Wok- & Nudelgerichte</a>
                         <ul>
@@ -341,14 +348,6 @@
             </aside>
 
             <main>
-                <div class="filter-bar" id="recipe-filter-bar">
-                    <span class="filter-label">Filter:</span>
-                    <button type="button" class="filter-btn active" data-filter="all">Alle Rezepte</button>
-                    <button type="button" class="filter-btn" data-filter="veg">🌱 Vegetarisch</button>
-                    <button type="button" class="filter-btn" data-filter="spicy">🌶️ Scharf</button>
-                    <button type="button" class="filter-btn" data-filter="mild">Nicht scharf</button>
-                </div>
-
                 <section id="kapitel-1">
                     <h2>Kapitel 1: Asiatische Wok- und Nudelgerichte</h2>
                     
