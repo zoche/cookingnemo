@@ -263,6 +263,44 @@
             color: var(--text-muted);
             margin-top: 0.6rem;
         }
+    
+        /* Rezept-Teilen-Leiste & Anker-Unterstützung */
+        .recipe-card:target {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35), 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+        .recipe-share-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin: 0.65rem 0 1rem 0;
+            align-items: center;
+        }
+        .share-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            color: var(--accent-gold-light);
+            padding: 0.32rem 0.7rem;
+            border-radius: 5px;
+            font-size: 0.82rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .share-btn:hover {
+            background: rgba(200, 125, 85, 0.18);
+            border-color: var(--accent-copper);
+        }
+        .share-status {
+            font-size: 0.82rem;
+            color: var(--accent-gold);
+            margin-left: 0.25rem;
+            min-height: 1.2em;
+        }
+
     </style>
 </head>
 <body>
@@ -1198,7 +1236,7 @@
 </section>
             </main>
         </div>
-        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.1</span></footer>
+        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.2</span></footer>
     </div>
     
     <!-- PWA Service Worker Start -->
@@ -1432,5 +1470,212 @@
             });
         });
     </script>
+
+    <!-- Rezept-Teilen- & Anker-Unterstützung -->
+    <script>
+        (function() {
+            function copyToClipboardFallback(text) {
+                if (navigator.clipboard && window.isSecureContext) {
+                    return navigator.clipboard.writeText(text).catch(function() {
+                        return fallbackTextareaCopy(text);
+                    });
+                }
+                return Promise.resolve(fallbackTextareaCopy(text));
+            }
+
+            function fallbackTextareaCopy(text) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                let ok = false;
+                try {
+                    ok = document.execCommand('copy');
+                } catch (e) {
+                    ok = false;
+                }
+                document.body.removeChild(ta);
+                return ok;
+            }
+
+            function getRecipeUrl(card) {
+                const id = card.getAttribute('id') || '';
+                const baseUrl = window.location.href.split('#')[0];
+                return id ? (baseUrl + '#' + id) : window.location.href;
+            }
+
+            function extractRecipePlainText(card) {
+                const title = (card.querySelector('h3') ? card.querySelector('h3').innerText.trim() : 'Rezept');
+                const meta = (card.querySelector('.recipe-meta') ? card.querySelector('.recipe-meta').innerText.replace(/\s+/g, ' ').trim() : '');
+                const url = getRecipeUrl(card);
+                const lines = [title];
+                if (meta) lines.push(meta);
+                lines.push('Link: ' + url);
+                lines.push('');
+
+                const rows = card.querySelectorAll('table.modernist tbody tr');
+                let stepIdx = 0;
+                rows.forEach(function(row) {
+                    if (row.classList.contains('subhead-row')) {
+                        const subText = row.innerText.replace(/\s+/g, ' ').trim();
+                        if (subText) {
+                            lines.push('--- ' + subText + ' ---');
+                        }
+                        return;
+                    }
+                    if (row.classList.contains('step-row')) {
+                        stepIdx++;
+                        const ingItems = row.querySelectorAll('.col-ingredients .ing-item');
+                        if (ingItems.length > 0) {
+                            lines.push('Zutaten (Schritt ' + stepIdx + '):');
+                            ingItems.forEach(function(item) {
+                                const label = (item.querySelector('.ing-label') ? item.querySelector('.ing-label').innerText.replace(/\s+/g, ' ').trim() : '');
+                                const qty = (item.querySelector('.ing-qty') ? item.querySelector('.ing-qty').innerText.replace(/\s+/g, ' ').trim() : '');
+                                const pct = (item.querySelector('.ing-pct') ? item.querySelector('.ing-pct').innerText.replace(/\s+/g, ' ').trim() : '');
+                                const qtyPart = qty ? (' — ' + qty) : '';
+                                const pctPart = (pct && pct !== '–' && pct !== '-') ? (' (' + pct + ')') : '';
+                                lines.push('  • ' + label + qtyPart + pctPart);
+                            });
+                        }
+                        const actionEl = row.querySelector('.col-action');
+                        if (actionEl) {
+                            const actionText = actionEl.innerText.replace(/\s+/g, ' ').trim();
+                            lines.push('Aktion: ' + actionText);
+                        }
+                        lines.push('');
+                    }
+                });
+
+                const sourceEl = card.querySelector('.recipe-source');
+                if (sourceEl) {
+                    lines.push(sourceEl.innerText.replace(/\s+/g, ' ').trim());
+                }
+
+                return lines.join('\n').trim();
+            }
+
+            function showStatus(statusEl, msg) {
+                if (!statusEl) return;
+                statusEl.textContent = msg;
+                clearTimeout(statusEl._timer);
+                statusEl._timer = setTimeout(function() {
+                    statusEl.textContent = '';
+                }, 3200);
+            }
+
+            document.querySelectorAll('.recipe-card').forEach(function(card) {
+                const h3 = card.querySelector('h3');
+                const meta = card.querySelector('.recipe-meta');
+                if (!h3) return;
+
+                const bar = document.createElement('div');
+                bar.className = 'recipe-share-bar';
+
+                const linkBtn = document.createElement('button');
+                linkBtn.type = 'button';
+                linkBtn.className = 'share-btn';
+                linkBtn.innerHTML = '🔗 Link kopieren';
+
+                const textBtn = document.createElement('button');
+                textBtn.type = 'button';
+                textBtn.className = 'share-btn';
+                textBtn.innerHTML = '📋 Rezept kopieren';
+
+                const shareBtn = document.createElement('button');
+                shareBtn.type = 'button';
+                shareBtn.className = 'share-btn';
+                shareBtn.innerHTML = '📤 Teilen';
+
+                const statusEl = document.createElement('span');
+                statusEl.className = 'share-status';
+                statusEl.setAttribute('role', 'status');
+                statusEl.setAttribute('aria-live', 'polite');
+
+                linkBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const url = getRecipeUrl(card);
+                    copyToClipboardFallback(url).then(function(ok) {
+                        showStatus(statusEl, ok ? 'Rezept-Link kopiert' : 'Link konnte nicht kopiert werden');
+                    });
+                });
+
+                textBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const text = extractRecipePlainText(card);
+                    copyToClipboardFallback(text).then(function(ok) {
+                        showStatus(statusEl, ok ? 'Rezept inkl. Mengen kopiert' : 'Text konnte nicht kopiert werden');
+                    });
+                });
+
+                shareBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const title = h3.innerText.trim();
+                    const url = getRecipeUrl(card);
+                    const text = extractRecipePlainText(card);
+                    if (navigator.share) {
+                        navigator.share({
+                            title: title,
+                            text: text,
+                            url: url
+                        }).then(function() {
+                            showStatus(statusEl, 'Geteilt');
+                        }).catch(function(err) {
+                            if (err && err.name !== 'AbortError') {
+                                copyToClipboardFallback(url).then(function() {
+                                    showStatus(statusEl, 'Link kopiert');
+                                });
+                            }
+                        });
+                    } else {
+                        copyToClipboardFallback(text).then(function(ok) {
+                            showStatus(statusEl, ok ? 'Rezepttext in Zwischenablage kopiert' : 'Teilen nicht verfügbar');
+                        });
+                    }
+                });
+
+                bar.appendChild(linkBtn);
+                bar.appendChild(textBtn);
+                bar.appendChild(shareBtn);
+                bar.appendChild(statusEl);
+
+                if (meta && meta.parentNode === card) {
+                    meta.insertAdjacentElement('afterend', bar);
+                } else {
+                    h3.insertAdjacentElement('afterend', bar);
+                }
+            });
+
+            function focusAnchorTarget() {
+                const hash = window.location.hash;
+                if (!hash || hash.length < 2) return;
+                const target = document.querySelector(hash);
+                if (!target) return;
+
+                // Falls ein aktiver Filter das Ziel verbirgt, Filter auf "Alle Rezepte" zurücksetzen
+                if (target.style.display === 'none') {
+                    const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+                    if (allBtn) allBtn.click();
+                }
+
+                // Falls Landing-Page oben sichtbar ist, direkt zum Rezept scrollen
+                setTimeout(function() {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    if (typeof ensureMusicPlaying === 'function') {
+                        ensureMusicPlaying();
+                    }
+                }, 120);
+            }
+
+            window.addEventListener('DOMContentLoaded', focusAnchorTarget);
+            window.addEventListener('hashchange', focusAnchorTarget);
+            if (document.readyState === 'complete' || document.readyState === 'interactive') {
+                focusAnchorTarget();
+            }
+        })();
+    </script>
+
 </body>
 </html>
