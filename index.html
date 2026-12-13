@@ -50,7 +50,7 @@
         h2 { font-size: 2rem; color: var(--accent-gold); margin-bottom: 1.5rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
         h3 { font-size: 1.4rem; color: var(--accent-copper); margin-top: 2rem; margin-bottom: 1rem; }
         
-        .recipe-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 1.8rem; margin-bottom: 2rem; transition: border-color 0.2s, padding 0.2s; overflow-x: auto; width: 100%; }
+        .recipe-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 1.8rem; margin-bottom: 2rem; transition: border-color 0.2s, padding 0.2s; overflow-x: auto; width: 100%; scroll-margin-top: 12px; }
         .recipe-card:hover { border-color: var(--accent-copper); }
         .recipe-card.collapsed { padding: 0.95rem 1.4rem; margin-bottom: 0.85rem; }
         .recipe-card.collapsed > :not(h3) { display: none !important; }
@@ -1518,7 +1518,7 @@
                 </section>
             </main>
         </div>
-        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.13</span></footer>
+        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.14</span></footer>
     </div>
     
     <!-- PWA Service Worker Start -->
@@ -2149,6 +2149,19 @@
                 }
             }
 
+            function scrollRecipeHeadingToTop(card) {
+                if (!card) return;
+                requestAnimationFrame(function() {
+                    const targetEl = card.querySelector('h3') || card;
+                    const rect = targetEl.getBoundingClientRect();
+                    const offsetTop = window.pageYOffset + rect.top - 14;
+                    window.scrollTo({
+                        top: Math.max(0, offsetTop),
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
             document.querySelectorAll('.recipe-card').forEach(function(card) {
                 const h3 = card.querySelector('h3');
                 const meta = card.querySelector('.recipe-meta');
@@ -2182,6 +2195,9 @@
                         });
                     }
                     setCardExpanded(card, willExpand);
+                    if (willExpand) {
+                        scrollRecipeHeadingToTop(card);
+                    }
                     if (typeof startRandomInitialPlayback === 'function') {
                         startRandomInitialPlayback();
                     }
@@ -2298,28 +2314,40 @@
                     setCardExpanded(target, true);
                 }
 
-                // Falls Landing-Page oben sichtbar ist, direkt zum Rezept scrollen
+                // Nach dem Zuklappen anderer Karten die Rezeptüberschrift sauber an den oberen Bildrand scrollen
                 setTimeout(function() {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    if (target.classList.contains('recipe-card')) {
+                        scrollRecipeHeadingToTop(target);
+                    } else {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
                     if (typeof startRandomInitialPlayback === 'function') {
                         startRandomInitialPlayback();
                     }
-                }, 120);
+                }, 60);
             }
 
-            // Auch beim erneuten Antippen desselben Inhaltsverzeichnis-Links das Rezept ausklappen und andere schließen
+            // Auch beim erneuten Antippen desselben Inhaltsverzeichnis-Links das Rezept ausklappen, andere schließen und nach oben scrollen
             document.querySelectorAll('aside a[href^="#r-"]').forEach(function(link) {
-                link.addEventListener('click', function() {
+                link.addEventListener('click', function(e) {
                     const href = this.getAttribute('href');
                     if (href) {
                         const target = document.querySelector(href);
                         if (target && target.classList.contains('recipe-card')) {
+                            e.preventDefault();
+                            if (window.location.hash !== href) {
+                                history.replaceState(null, '', href);
+                            }
                             document.querySelectorAll('.recipe-card').forEach(function(otherCard) {
                                 if (otherCard !== target) {
                                     setCardExpanded(otherCard, false);
                                 }
                             });
                             setCardExpanded(target, true);
+                            scrollRecipeHeadingToTop(target);
+                            if (typeof startRandomInitialPlayback === 'function') {
+                                startRandomInitialPlayback();
+                            }
                         }
                     }
                 });
