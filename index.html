@@ -338,10 +338,8 @@
 </head>
 <body>
     
-    <!-- Audio Player (unsichtbar, lädt von zoche.de vor) -->
-    <audio id="bg-music" loop preload="auto">
-        <source src="https://zoche.de/soundtrack.mp3" type="audio/mpeg">
-    </source></audio>
+    <!-- Audio Player (unsichtbar, lädt von zoche.de vor und wechselt bei jedem Rezeptwechsel zufällig das Mixtape) -->
+    <audio id="bg-music" preload="auto"></audio>
 
     <!-- Floating Mute/Unmute Button (wird erst beim Scrollen eingeblendet) -->
     <div id="music-toggle-btn" class="music-toggle" onclick="toggleMusic()" style="display: none;">🔊</div>
@@ -1450,7 +1448,7 @@
                 </section>
             </main>
         </div>
-        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.5</span></footer>
+        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.7</span></footer>
     </div>
     
     <!-- PWA Service Worker Start -->
@@ -1464,26 +1462,105 @@
 
     <!-- Audio & Interaktions-Skripte -->
     <script>
+        // Automatische Erkennung aller Audiodateien aus https://zoche.de/mixtapes/
+        const MIXTAPE_DIR_URL = "https://zoche.de/mixtapes/";
+        const FALLBACK_MIXTAPES = [
+            "https://zoche.de/soundtrack.mp3"
+        ];
+        let MIXTAPES = [...FALLBACK_MIXTAPES];
+        let mixtapesLoaded = false;
+
+        async function loadMixtapesFromDirectory() {
+            if (mixtapesLoaded) return MIXTAPES;
+            try {
+                const resp = await fetch(MIXTAPE_DIR_URL, { cache: "no-store" });
+                if (!resp.ok) throw new Error("Directory listing nicht erreichbar");
+                const html = await resp.text();
+                const doc = new DOMParser().parseFromString(html, "text/html");
+                const links = Array.from(doc.querySelectorAll("a[href]"));
+                const audioExts = [".mp3", ".m4a", ".ogg", ".wav", ".aac", ".flac"];
+                const found = [];
+                links.forEach(a => {
+                    const href = a.getAttribute("href") || "";
+                    if (!href || href.startsWith("?") || href.startsWith("#") || href === "../" || href === "/") return;
+                    const cleanPath = href.split("?")[0].split("#")[0];
+                    const lower = cleanPath.toLowerCase();
+                    if (audioExts.some(ext => lower.endsWith(ext))) {
+                        try {
+                            const fullUrl = new URL(href, MIXTAPE_DIR_URL).href;
+                            if (!found.includes(fullUrl)) found.push(fullUrl);
+                        } catch (e) {}
+                    }
+                });
+                if (found.length > 0) {
+                    MIXTAPES = found;
+                }
+            } catch (e) {
+                // Falls Directory Listing deaktiviert oder CORS blockiert ist, Fallback nutzen
+            } finally {
+                mixtapesLoaded = true;
+            }
+            return MIXTAPES;
+        }
+
         let musicStarted = false;
         let userMuted = false;
+        let lastMixtapeIndex = -1;
+        let lastRecipeKey = null;
         const bgMusic = document.getElementById('bg-music');
         const musicToggleBtn = document.getElementById('music-toggle-btn');
 
-        function ensureMusicPlaying() {
+        function pickRandomMixtape() {
+            if (!Array.isArray(MIXTAPES) || MIXTAPES.length === 0) return null;
+            if (MIXTAPES.length === 1) {
+                lastMixtapeIndex = 0;
+                return MIXTAPES[0];
+            }
+            let nextIndex = Math.floor(Math.random() * MIXTAPES.length);
+            if (nextIndex === lastMixtapeIndex) {
+                nextIndex = (nextIndex + 1) % MIXTAPES.length;
+            }
+            lastMixtapeIndex = nextIndex;
+            return MIXTAPES[nextIndex];
+        }
+
+        function playTrack(url, forceNewSource) {
+            if (!url) return;
+            if (forceNewSource || !bgMusic.getAttribute('src')) {
+                bgMusic.setAttribute('src', url);
+                bgMusic.load();
+            }
             if (userMuted) {
                 musicToggleBtn.style.display = 'flex';
                 musicToggleBtn.innerHTML = '🔇';
                 return;
             }
+            bgMusic.play().then(() => {
+                musicStarted = true;
+                musicToggleBtn.style.display = 'flex';
+                musicToggleBtn.innerHTML = '🔊';
+            }).catch(() => {
+                musicToggleBtn.style.display = 'flex';
+                musicToggleBtn.innerHTML = '🔇';
+            });
+        }
+
+        async function ensureMusicPlaying() {
+            if (userMuted) {
+                musicToggleBtn.style.display = 'flex';
+                musicToggleBtn.innerHTML = '🔇';
+                return;
+            }
+            await loadMixtapesFromDirectory();
+            if (!bgMusic.getAttribute('src')) {
+                const firstTrack = pickRandomMixtape();
+                if (firstTrack) {
+                    bgMusic.setAttribute('src', firstTrack);
+                    bgMusic.load();
+                }
+            }
             if (!musicStarted && bgMusic.paused) {
-                bgMusic.play().then(() => {
-                    musicStarted = true;
-                    musicToggleBtn.style.display = 'flex';
-                    musicToggleBtn.innerHTML = '🔊';
-                }).catch(() => {
-                    musicToggleBtn.style.display = 'flex';
-                    musicToggleBtn.innerHTML = '🔇';
-                });
+                playTrack(bgMusic.getAttribute('src'), false);
             } else if (!bgMusic.paused) {
                 musicStarted = true;
                 musicToggleBtn.style.display = 'flex';
@@ -1491,26 +1568,67 @@
             }
         }
 
+        async function switchMixtapeOnRecipe(recipeKey) {
+            if (!recipeKey) return;
+            if (recipeKey === lastRecipeKey && musicStarted) {
+                ensureMusicPlaying();
+                return;
+            }
+            lastRecipeKey = recipeKey;
+            await loadMixtapesFromDirectory();
+            const nextTrack = pickRandomMixtape();
+            if (nextTrack) {
+                playTrack(nextTrack, true);
+            }
+        }
+
+        // Auch beim Ende eines Tracks automatisch das nächste zufällige Mixtape starten
+        bgMusic.addEventListener('ended', async function() {
+            if (userMuted) return;
+            await loadMixtapesFromDirectory();
+            const nextTrack = pickRandomMixtape();
+            if (nextTrack) {
+                playTrack(nextTrack, true);
+            }
+        });
+
+        // Beim Laden der Seite bereits die Verzeichnisliste vorab einlesen
+        window.addEventListener('DOMContentLoaded', () => {
+            loadMixtapesFromDirectory();
+        });
+
         function startApp() {
             // Sanft nach unten scrollen
             document.getElementById('cookbook-content').scrollIntoView({behavior: 'smooth'});
             ensureMusicPlaying();
         }
 
-        // Musik auch beim Aufrufen eines Kapitels oder Rezepts (z. B. über das Inhaltsverzeichnis oder Anklicken einer Rezeptkarte) starten
+        // Bei jedem Wechsel auf ein anderes Rezept per Zufall ein anderes Mixtape starten
         document.addEventListener('click', function(e) {
             if (e.target.closest('#music-toggle-btn') || e.target.closest('.landing-page')) {
                 return;
             }
-            const tocLink = e.target.closest('aside a[href^="#kapitel-"], aside a[href^="#r-"]');
-            const recipeCard = e.target.closest('.recipe-card');
-            if (tocLink || recipeCard) {
+            const recipeTocLink = e.target.closest('aside a[href^="#r-"]');
+            if (recipeTocLink) {
+                switchMixtapeOnRecipe(recipeTocLink.getAttribute('href'));
+                return;
+            }
+            const chapterTocLink = e.target.closest('aside a[href^="#kapitel-"]');
+            if (chapterTocLink) {
                 ensureMusicPlaying();
+                return;
+            }
+            const recipeCard = e.target.closest('.recipe-card');
+            if (recipeCard) {
+                const cardKey = recipeCard.getAttribute('id') || recipeCard.querySelector('h3')?.innerText || '';
+                switchMixtapeOnRecipe(cardKey);
             }
         });
 
         window.addEventListener('hashchange', function() {
-            if (window.location.hash && (window.location.hash.startsWith('#kapitel-') || window.location.hash.startsWith('#r-'))) {
+            if (window.location.hash && window.location.hash.startsWith('#r-')) {
+                switchMixtapeOnRecipe(window.location.hash);
+            } else if (window.location.hash && window.location.hash.startsWith('#kapitel-')) {
                 ensureMusicPlaying();
             }
         });
@@ -1518,6 +1636,10 @@
         function toggleMusic() {
             if (bgMusic.paused) {
                 userMuted = false;
+                if (!bgMusic.getAttribute('src')) {
+                    const track = pickRandomMixtape();
+                    if (track) bgMusic.setAttribute('src', track);
+                }
                 bgMusic.play().then(() => {
                     musicStarted = true;
                     musicToggleBtn.innerHTML = '🔊';
