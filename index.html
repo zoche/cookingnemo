@@ -187,6 +187,27 @@
         .calc-val { display: inline-block; transition: color 0.3s; }
         .highlight-update { color: var(--accent-gold-light) !important; font-weight: bold; text-shadow: 0 0 8px rgba(212, 175, 55, 0.5); }
 
+        /* Now-Playing Badge & Floating Music Button */
+        .now-playing-badge {
+            position: fixed;
+            bottom: 27px;
+            right: 84px;
+            max-width: min(320px, calc(100vw - 110px));
+            background: var(--bg-card);
+            border: 1px solid var(--accent-copper);
+            color: var(--accent-gold-light);
+            border-radius: 20px;
+            padding: 0.35rem 0.85rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.65);
+            pointer-events: none;
+        }
+
         /* Floating Music Button */
         .music-toggle {
             position: fixed;
@@ -341,7 +362,8 @@
     <!-- Audio Player (unsichtbar, lädt von zoche.de vor und wechselt bei jedem Rezeptwechsel zufällig das Mixtape) -->
     <audio id="bg-music" preload="auto"></audio>
 
-    <!-- Floating Mute/Unmute Button (wird erst beim Scrollen eingeblendet) -->
+    <!-- Floating Mute/Unmute Button & aktuelle Mixtape-Anzeige (wird erst beim Scrollen eingeblendet) -->
+    <div id="now-playing-badge" class="now-playing-badge" style="display: none;" aria-live="polite">🎵 —</div>
     <div id="music-toggle-btn" class="music-toggle" onclick="toggleMusic()" style="display: none;">🔊</div>
 
     <!-- Startseite mit Klick-Event -->
@@ -1448,7 +1470,7 @@
                 </section>
             </main>
         </div>
-        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.9</span></footer>
+        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.10</span></footer>
     </div>
     
     <!-- PWA Service Worker Start -->
@@ -1481,6 +1503,26 @@
 
         const bgMusic = document.getElementById('bg-music');
         const musicToggleBtn = document.getElementById('music-toggle-btn');
+        const nowPlayingBadge = document.getElementById('now-playing-badge');
+
+        function formatMixtapeName(url) {
+            if (!url) return "Kein Mixtape";
+            try {
+                const parsed = new URL(url, MIXTAPE_DIR_URL);
+                const rawName = parsed.pathname.split("/").filter(Boolean).pop() || url;
+                const decoded = decodeURIComponent(rawName);
+                return decoded.replace(/\.(mp3|m4a|ogg|wav|aac|flac|opus)$/i, "").replace(/[_-]+/g, " ").trim() || decoded;
+            } catch (e) {
+                return String(url).split("/").pop().split("?")[0] || "Mixtape";
+            }
+        }
+
+        function updateNowPlayingDisplay(url, isMutedOrPaused) {
+            if (!nowPlayingBadge) return;
+            nowPlayingBadge.style.display = "block";
+            const label = formatMixtapeName(url);
+            nowPlayingBadge.textContent = isMutedOrPaused ? ("🔇 " + label) : ("🎵 " + label);
+        }
 
         function isAudioUrl(href) {
             if (!href) return false;
@@ -1614,16 +1656,20 @@
             if (userMuted) {
                 musicToggleBtn.style.display = 'flex';
                 musicToggleBtn.innerHTML = '🔇';
+                updateNowPlayingDisplay(url, true);
                 return;
             }
 
+            updateNowPlayingDisplay(url, false);
             bgMusic.play().then(() => {
                 musicStarted = true;
                 musicToggleBtn.style.display = 'flex';
                 musicToggleBtn.innerHTML = '🔊';
+                updateNowPlayingDisplay(url, false);
             }).catch(() => {
                 musicToggleBtn.style.display = 'flex';
                 musicToggleBtn.innerHTML = '🔇';
+                updateNowPlayingDisplay(url, true);
             });
         }
 
@@ -1727,6 +1773,7 @@
                 userMuted = true;
                 bgMusic.pause();
                 musicToggleBtn.innerHTML = '🔇';
+                updateNowPlayingDisplay(lastPlayedUrl, true);
             }
         }
 
