@@ -1470,7 +1470,7 @@
                 </section>
             </main>
         </div>
-        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.11</span></footer>
+        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.12</span></footer>
     </div>
     
     <!-- PWA Service Worker Start -->
@@ -1485,7 +1485,7 @@
     <!-- Audio & Interaktions-Skripte -->
     <script>
         // Automatische Erkennung neuer Dateien aus https://zoche.de/mixtapes/
-        // Unterstützt (1) Directory Listing / HTML-Index, (2) optionales mixtapes.json und (3) Fallback
+        // Startet beim Klick sofort einen Track und aktualisiert die Verzeichnisliste im Hintergrund.
         const MIXTAPE_DIR_URL = "https://zoche.de/mixtapes/";
         const MIXTAPE_MANIFEST_URL = "https://zoche.de/mixtapes/mixtapes.json";
         const FALLBACK_MIXTAPES = [
@@ -1580,7 +1580,6 @@
             return chosen;
         }
 
-        // Liest sowohl <a href="..."> als auch reine Dateinamen aus <pre>-Verzeichnislistings aus
         function extractAudioUrlsFromListingHtml(html) {
             const found = [];
             try {
@@ -1600,10 +1599,8 @@
 
             if (found.length > 0) return found;
 
-            // Fallback: Falls Verzeichnis als Text/<pre> ohne brauchbare <a>-Links vorliegt
-            const plainText = html.replace(/<[^>]+>/g, "
-");
-            const extPattern = AUDIO_EXTS.map(ext => ext.replace(".", "\.")).join("|");
+            const plainText = html.replace(/<[^>]+>/g, "\n");
+            const extPattern = AUDIO_EXTS.map(ext => ext.replace(".", "\\.")).join("|");
             const regex = new RegExp("([^\r\n]+?\.(?:" + extPattern + "))", "gi");
             let match;
             while ((match = regex.exec(plainText)) !== null) {
@@ -1635,11 +1632,8 @@
             return data.filter(item => typeof item === "string" && isAudioUrl(item));
         }
 
-        // Holt bei jedem Aufruf frisch die aktuelle Dateiliste aus /mixtapes/
-        async function loadMixtapesFromDirectory(forceRefresh) {
-            if (activeLoadPromise && !forceRefresh) {
-                return activeLoadPromise;
-            }
+        function loadMixtapesInBackground() {
+            if (activeLoadPromise) return activeLoadPromise;
             activeLoadPromise = (async () => {
                 try {
                     const dirFiles = await fetchFromDirectoryListing();
@@ -1647,9 +1641,7 @@
                         setMixtapePool(dirFiles);
                         return MIXTAPES;
                     }
-                } catch (e) {
-                    // Directory Listing ggf. nicht aktiv -> Manifest prüfen
-                }
+                } catch (e) {}
 
                 try {
                     const manifestFiles = await fetchFromManifestJson();
@@ -1657,20 +1649,16 @@
                         setMixtapePool(manifestFiles);
                         return MIXTAPES;
                     }
-                } catch (e) {
-                    // Kein Manifest vorhanden -> Fallback beibehalten
-                }
+                } catch (e) {}
 
                 return MIXTAPES;
-            })();
-
-            try {
-                return await activeLoadPromise;
-            } finally {
+            })().finally(() => {
                 activeLoadPromise = null;
-            }
+            });
+            return activeLoadPromise;
         }
 
+        // Synchrone Hilfsfunktion für direkten Start im User-Gesture-Kontext
         function playTrack(url) {
             if (!url) return;
             const bustUrl = url + (url.includes("?") ? "&" : "?") + "t=" + Date.now();
@@ -1687,25 +1675,32 @@
             }
 
             updateNowPlayingDisplay(url, false);
-            bgMusic.play().then(() => {
+            const playPromise = bgMusic.play();
+            if (playPromise && typeof playPromise.then === "function") {
+                playPromise.then(() => {
+                    musicStarted = true;
+                    musicToggleBtn.style.display = 'flex';
+                    musicToggleBtn.innerHTML = '🔊';
+                    updateNowPlayingDisplay(url, false);
+                }).catch(() => {
+                    musicToggleBtn.style.display = 'flex';
+                    musicToggleBtn.innerHTML = '🔇';
+                    updateNowPlayingDisplay(url, true);
+                });
+            } else {
                 musicStarted = true;
                 musicToggleBtn.style.display = 'flex';
                 musicToggleBtn.innerHTML = '🔊';
-                updateNowPlayingDisplay(url, false);
-            }).catch(() => {
-                musicToggleBtn.style.display = 'flex';
-                musicToggleBtn.innerHTML = '🔇';
-                updateNowPlayingDisplay(url, true);
-            });
+            }
         }
 
-        async function ensureMusicPlaying() {
+        function ensureMusicPlaying() {
             if (userMuted) {
                 musicToggleBtn.style.display = 'flex';
                 musicToggleBtn.innerHTML = '🔇';
+                loadMixtapesInBackground();
                 return;
             }
-            await loadMixtapesFromDirectory(true);
             if (!musicStarted && bgMusic.paused) {
                 const firstTrack = nextShuffleMixtape();
                 if (firstTrack) {
@@ -1715,34 +1710,36 @@
                 musicStarted = true;
                 musicToggleBtn.style.display = 'flex';
                 musicToggleBtn.innerHTML = '🔊';
+                updateNowPlayingDisplay(lastPlayedUrl, false);
             }
+            loadMixtapesInBackground();
         }
 
-        async function switchMixtapeOnRecipe(recipeKey) {
+        function switchMixtapeOnRecipe(recipeKey) {
             if (!recipeKey) return;
             if (recipeKey === lastRecipeKey && musicStarted) {
                 ensureMusicPlaying();
                 return;
             }
             lastRecipeKey = recipeKey;
-            await loadMixtapesFromDirectory(true);
             const nextTrack = nextShuffleMixtape();
             if (nextTrack) {
                 playTrack(nextTrack);
             }
+            loadMixtapesInBackground();
         }
 
-        bgMusic.addEventListener('ended', async function() {
+        bgMusic.addEventListener('ended', function() {
             if (userMuted) return;
-            await loadMixtapesFromDirectory(true);
             const nextTrack = nextShuffleMixtape();
             if (nextTrack) {
                 playTrack(nextTrack);
             }
+            loadMixtapesInBackground();
         });
 
         window.addEventListener('DOMContentLoaded', () => {
-            loadMixtapesFromDirectory(true);
+            loadMixtapesInBackground();
         });
 
         function startApp() {
@@ -1782,19 +1779,18 @@
         function toggleMusic() {
             if (bgMusic.paused) {
                 userMuted = false;
-                loadMixtapesFromDirectory(true).then(() => {
-                    const track = nextShuffleMixtape();
-                    if (track) {
-                        playTrack(track);
-                        return;
-                    }
+                const track = lastPlayedUrl || nextShuffleMixtape();
+                if (track) {
+                    playTrack(track);
+                } else {
                     bgMusic.play().then(() => {
                         musicStarted = true;
                         musicToggleBtn.innerHTML = '🔊';
                     }).catch(() => {
                         musicToggleBtn.innerHTML = '🔇';
                     });
-                });
+                }
+                loadMixtapesInBackground();
             } else {
                 userMuted = true;
                 bgMusic.pause();
