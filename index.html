@@ -37,7 +37,7 @@
         .subtitle { font-size: 1.2rem; color: var(--accent-copper); font-style: italic; margin-top: 1rem; }
         .container { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem; display: grid; grid-template-columns: 280px 1fr; gap: 3rem; }
         
-        aside { position: sticky; top: 2rem; height: calc(100vh - 4rem); overflow-y: auto; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; }
+        aside { position: sticky; top: 2rem; height: calc(100vh - 4rem); overflow-y: auto; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; scroll-margin-top: 14px; }
         aside h3 { color: var(--accent-gold); font-size: 1.1rem; margin-bottom: 1rem; text-transform: uppercase; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
         aside ul { list-style: none; }
         aside li { margin-bottom: 0.75rem; }
@@ -397,6 +397,67 @@
             margin-left: 0.25rem;
             min-height: 1.2em;
         }
+        /* Zurück-zum-Inhaltsverzeichnis-Anker */
+        section > h2 {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .toc-back-link {
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: var(--accent-gold);
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            padding: 0.25rem 0.65rem;
+            border-radius: 5px;
+            white-space: nowrap;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+        }
+        .toc-back-link:hover {
+            background: rgba(200, 125, 85, 0.18);
+            border-color: var(--accent-copper);
+            color: var(--accent-gold-light);
+        }
+        .share-btn.toc-jump-btn {
+            text-decoration: none;
+        }
+        .floating-toc-btn {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            background: rgba(12, 24, 41, 0.95);
+            border: 1px solid var(--accent-copper);
+            color: var(--accent-gold-light);
+            border-radius: 24px;
+            padding: 0.45rem 0.85rem;
+            font-size: 0.84rem;
+            font-weight: 600;
+            text-decoration: none;
+            z-index: 999;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.75);
+            backdrop-filter: blur(8px);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: transform 0.15s, background 0.15s, border-color 0.15s;
+        }
+        .floating-toc-btn:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent-gold);
+            transform: translateY(-1px);
+        }
+        @media (max-width: 680px) {
+            .floating-toc-btn {
+                bottom: 62px;
+                left: 12px;
+                padding: 0.38rem 0.72rem;
+                font-size: 0.8rem;
+            }
+        }
 
     </style>
 </head>
@@ -404,6 +465,9 @@
     
     <!-- Audio Player (unsichtbar, lädt von zoche.de vor und wechselt bei jedem Rezeptwechsel zufällig das Mixtape) -->
     <audio id="bg-music" preload="auto"></audio>
+
+    <!-- Schnellanker zurück zum Inhaltsverzeichnis -->
+    <a href="#inhaltsverzeichnis" class="floating-toc-btn" title="Zurück zum Inhaltsverzeichnis" aria-label="Zurück zum Inhaltsverzeichnis">↑ Inhaltsverzeichnis</a>
 
     <!-- Floating Mixtape Player Dock (erscheint beim Start / aktiver Wiedergabe) -->
     <div id="mixtape-player-dock" class="mixtape-dock" style="display: none;" role="region" aria-label="Mixtape-Steuerung">
@@ -436,7 +500,7 @@
         </header>
 
         <div class="container">
-            <aside>
+            <aside id="inhaltsverzeichnis">
                 <h3>Inhaltsverzeichnis</h3>
                 <div class="filter-bar toc-filter-bar" id="recipe-filter-bar">
                     <button type="button" class="filter-btn active" data-filter="all">Alle Rezepte</button>
@@ -1518,7 +1582,7 @@
                 </section>
             </main>
         </div>
-        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.14</span></footer>
+        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.15</span></footer>
     </div>
     
     <!-- PWA Service Worker Start -->
@@ -2280,9 +2344,19 @@
                     }
                 });
 
+                const tocBtn = document.createElement('a');
+                tocBtn.href = '#inhaltsverzeichnis';
+                tocBtn.className = 'share-btn toc-jump-btn';
+                tocBtn.innerHTML = '↑ Inhaltsverzeichnis';
+                tocBtn.title = 'Zurück zum Inhaltsverzeichnis';
+                tocBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                });
+
                 bar.appendChild(linkBtn);
                 bar.appendChild(textBtn);
                 bar.appendChild(shareBtn);
+                bar.appendChild(tocBtn);
                 bar.appendChild(statusEl);
 
                 if (meta && meta.parentNode === card) {
@@ -2350,6 +2424,36 @@
                             }
                         }
                     }
+                });
+            });
+
+            // Jede Kapitelüberschrift (h2) mit einem Rücksprung-Anker zum Inhaltsverzeichnis versehen
+            document.querySelectorAll('main section > h2').forEach(function(h2) {
+                if (h2.querySelector('.toc-back-link')) return;
+                const backLink = document.createElement('a');
+                backLink.href = '#inhaltsverzeichnis';
+                backLink.className = 'toc-back-link';
+                backLink.textContent = '↑ Inhaltsverzeichnis';
+                backLink.title = 'Zurück zum Inhaltsverzeichnis';
+                h2.appendChild(backLink);
+            });
+
+            // Sanfter Rücksprung bei allen Links auf #inhaltsverzeichnis (inkl. Zurücksetzen auf oberen Rand)
+            document.addEventListener('click', function(e) {
+                const tocAnchor = e.target.closest('a[href="#inhaltsverzeichnis"]');
+                if (!tocAnchor) return;
+                const asideEl = document.getElementById('inhaltsverzeichnis');
+                if (!asideEl) return;
+                e.preventDefault();
+                if (window.location.hash !== '#inhaltsverzeichnis') {
+                    history.replaceState(null, '', '#inhaltsverzeichnis');
+                }
+                asideEl.scrollTo({ top: 0, behavior: 'smooth' });
+                const rect = asideEl.getBoundingClientRect();
+                const targetTop = window.pageYOffset + rect.top - 14;
+                window.scrollTo({
+                    top: Math.max(0, targetTop),
+                    behavior: 'smooth'
                 });
             });
 
