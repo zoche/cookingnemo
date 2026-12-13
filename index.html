@@ -50,8 +50,41 @@
         h2 { font-size: 2rem; color: var(--accent-gold); margin-bottom: 1.5rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
         h3 { font-size: 1.4rem; color: var(--accent-copper); margin-top: 2rem; margin-bottom: 1rem; }
         
-        .recipe-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 1.8rem; margin-bottom: 2rem; transition: border-color 0.2s; overflow-x: auto; width: 100%; }
+        .recipe-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 1.8rem; margin-bottom: 2rem; transition: border-color 0.2s, padding 0.2s; overflow-x: auto; width: 100%; }
         .recipe-card:hover { border-color: var(--accent-copper); }
+        .recipe-card.collapsed { padding: 0.95rem 1.4rem; margin-bottom: 0.85rem; }
+        .recipe-card.collapsed > :not(h3) { display: none !important; }
+        .recipe-card > h3 {
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-top: 0;
+        }
+        .recipe-card.collapsed > h3 {
+            margin-bottom: 0;
+            font-size: 1.15rem;
+        }
+        .recipe-card > h3 .recipe-title-text {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+        .recipe-card > h3 .accordion-chevron {
+            flex: 0 0 auto;
+            font-size: 0.95rem;
+            color: var(--accent-gold);
+            transition: transform 0.2s ease;
+            padding-left: 0.4rem;
+        }
+        .recipe-card:not(.collapsed) > h3 .accordion-chevron {
+            transform: rotate(90deg);
+        }
+        @media (max-width: 680px) {
+            .recipe-card.collapsed { padding: 0.75rem 0.9rem; margin-bottom: 0.65rem; }
+            .recipe-card.collapsed > h3 { font-size: 1.02rem; }
+        }
         .recipe-meta { font-size: 0.9rem; color: var(--accent-copper); margin-bottom: 1rem; font-style: italic; }
         
         /* Rezept-Fotos */
@@ -1417,7 +1450,7 @@
                 </section>
             </main>
         </div>
-        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.4</span></footer>
+        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.5</span></footer>
     </div>
     
     <!-- PWA Service Worker Start -->
@@ -1747,10 +1780,60 @@
                 }, 3200);
             }
 
+            function setCardExpanded(card, expand) {
+                if (!card) return;
+                const h3 = card.querySelector('h3');
+                if (expand) {
+                    card.classList.remove('collapsed');
+                    if (h3) h3.setAttribute('aria-expanded', 'true');
+                } else {
+                    card.classList.add('collapsed');
+                    if (h3) h3.setAttribute('aria-expanded', 'false');
+                }
+            }
+
             document.querySelectorAll('.recipe-card').forEach(function(card) {
                 const h3 = card.querySelector('h3');
                 const meta = card.querySelector('.recipe-meta');
                 if (!h3) return;
+
+                // Titel-HTML in Span verpacken und Chevron ergänzen
+                const titleSpan = document.createElement('span');
+                titleSpan.className = 'recipe-title-text';
+                titleSpan.innerHTML = h3.innerHTML;
+                const chevron = document.createElement('span');
+                chevron.className = 'accordion-chevron';
+                chevron.setAttribute('aria-hidden', 'true');
+                chevron.textContent = '▶';
+                h3.innerHTML = '';
+                h3.appendChild(titleSpan);
+                h3.appendChild(chevron);
+
+                // Standardmäßig eingeklappt starten
+                card.classList.add('collapsed');
+                h3.setAttribute('role', 'button');
+                h3.setAttribute('tabindex', '0');
+                h3.setAttribute('aria-expanded', 'false');
+
+                function toggleCard() {
+                    const isCollapsed = card.classList.contains('collapsed');
+                    setCardExpanded(card, isCollapsed);
+                    if (typeof ensureMusicPlaying === 'function') {
+                        ensureMusicPlaying();
+                    }
+                }
+
+                h3.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    toggleCard();
+                });
+
+                h3.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleCard();
+                    }
+                });
 
                 const bar = document.createElement('div');
                 bar.className = 'recipe-share-bar';
@@ -1841,6 +1924,11 @@
                     if (allBtn) allBtn.click();
                 }
 
+                // Ziel-Rezeptkarte automatisch ausklappen
+                if (target.classList.contains('recipe-card')) {
+                    setCardExpanded(target, true);
+                }
+
                 // Falls Landing-Page oben sichtbar ist, direkt zum Rezept scrollen
                 setTimeout(function() {
                     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1849,6 +1937,19 @@
                     }
                 }, 120);
             }
+
+            // Auch beim erneuten Antippen desselben Inhaltsverzeichnis-Links das Rezept ausklappen
+            document.querySelectorAll('aside a[href^="#r-"]').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    const href = this.getAttribute('href');
+                    if (href) {
+                        const target = document.querySelector(href);
+                        if (target && target.classList.contains('recipe-card')) {
+                            setCardExpanded(target, true);
+                        }
+                    }
+                });
+            });
 
             window.addEventListener('DOMContentLoaded', focusAnchorTarget);
             window.addEventListener('hashchange', focusAnchorTarget);
