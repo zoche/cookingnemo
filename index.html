@@ -1470,7 +1470,7 @@
                 </section>
             </main>
         </div>
-        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.10</span></footer>
+        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.11</span></footer>
     </div>
     
     <!-- PWA Service Worker Start -->
@@ -1580,24 +1580,50 @@
             return chosen;
         }
 
+        // Liest sowohl <a href="..."> als auch reine Dateinamen aus <pre>-Verzeichnislistings aus
+        function extractAudioUrlsFromListingHtml(html) {
+            const found = [];
+            try {
+                const doc = new DOMParser().parseFromString(html, "text/html");
+                const links = Array.from(doc.querySelectorAll("a[href]"));
+                links.forEach(a => {
+                    const href = (a.getAttribute("href") || "").trim();
+                    if (!href || href.startsWith("?") || href.startsWith("#") || href === "../" || href === "/") return;
+                    if (isAudioUrl(href)) {
+                        try {
+                            const fullUrl = new URL(href, MIXTAPE_DIR_URL).href;
+                            if (!found.includes(fullUrl)) found.push(fullUrl);
+                        } catch (e) {}
+                    }
+                });
+            } catch (e) {}
+
+            if (found.length > 0) return found;
+
+            // Fallback: Falls Verzeichnis als Text/<pre> ohne brauchbare <a>-Links vorliegt
+            const plainText = html.replace(/<[^>]+>/g, "
+");
+            const extPattern = AUDIO_EXTS.map(ext => ext.replace(".", "\.")).join("|");
+            const regex = new RegExp("([^\r\n]+?\.(?:" + extPattern + "))", "gi");
+            let match;
+            while ((match = regex.exec(plainText)) !== null) {
+                const candidate = match[1].trim().split(/\s{2,}/).pop().trim();
+                if (isAudioUrl(candidate)) {
+                    try {
+                        const fullUrl = new URL(encodeURI(candidate), MIXTAPE_DIR_URL).href;
+                        if (!found.includes(fullUrl)) found.push(fullUrl);
+                    } catch (e) {}
+                }
+            }
+            return found;
+        }
+
         async function fetchFromDirectoryListing() {
             const bustDirUrl = MIXTAPE_DIR_URL + (MIXTAPE_DIR_URL.includes("?") ? "&" : "?") + "v=" + Date.now();
             const resp = await fetch(bustDirUrl, { cache: "no-store" });
             if (!resp.ok) throw new Error("HTTP " + resp.status);
             const html = await resp.text();
-            const doc = new DOMParser().parseFromString(html, "text/html");
-            const links = Array.from(doc.querySelectorAll("a[href]"));
-            const found = [];
-            links.forEach(a => {
-                const href = (a.getAttribute("href") || "").trim();
-                if (!href || href.startsWith("?") || href.startsWith("#") || href === "../" || href === "/") return;
-                if (isAudioUrl(href)) {
-                    try {
-                        found.push(new URL(href, MIXTAPE_DIR_URL).href);
-                    } catch (e) {}
-                }
-            });
-            return found;
+            return extractAudioUrlsFromListingHtml(html);
         }
 
         async function fetchFromManifestJson() {
