@@ -1448,7 +1448,7 @@
                 </section>
             </main>
         </div>
-        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.7</span></footer>
+        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.9</span></footer>
     </div>
     
     <!-- PWA Service Worker Start -->
@@ -1462,79 +1462,161 @@
 
     <!-- Audio & Interaktions-Skripte -->
     <script>
-        // Automatische Erkennung aller Audiodateien aus https://zoche.de/mixtapes/
+        // Automatische Erkennung neuer Dateien aus https://zoche.de/mixtapes/
+        // Unterstützt (1) Directory Listing / HTML-Index, (2) optionales mixtapes.json und (3) Fallback
         const MIXTAPE_DIR_URL = "https://zoche.de/mixtapes/";
+        const MIXTAPE_MANIFEST_URL = "https://zoche.de/mixtapes/mixtapes.json";
         const FALLBACK_MIXTAPES = [
             "https://zoche.de/soundtrack.mp3"
         ];
+        const AUDIO_EXTS = [".mp3", ".m4a", ".ogg", ".wav", ".aac", ".flac", ".opus"];
+
         let MIXTAPES = [...FALLBACK_MIXTAPES];
-        let mixtapesLoaded = false;
-
-        async function loadMixtapesFromDirectory() {
-            if (mixtapesLoaded) return MIXTAPES;
-            try {
-                const resp = await fetch(MIXTAPE_DIR_URL, { cache: "no-store" });
-                if (!resp.ok) throw new Error("Directory listing nicht erreichbar");
-                const html = await resp.text();
-                const doc = new DOMParser().parseFromString(html, "text/html");
-                const links = Array.from(doc.querySelectorAll("a[href]"));
-                const audioExts = [".mp3", ".m4a", ".ogg", ".wav", ".aac", ".flac"];
-                const found = [];
-                links.forEach(a => {
-                    const href = a.getAttribute("href") || "";
-                    if (!href || href.startsWith("?") || href.startsWith("#") || href === "../" || href === "/") return;
-                    const cleanPath = href.split("?")[0].split("#")[0];
-                    const lower = cleanPath.toLowerCase();
-                    if (audioExts.some(ext => lower.endsWith(ext))) {
-                        try {
-                            const fullUrl = new URL(href, MIXTAPE_DIR_URL).href;
-                            if (!found.includes(fullUrl)) found.push(fullUrl);
-                        } catch (e) {}
-                    }
-                });
-                if (found.length > 0) {
-                    MIXTAPES = found;
-                }
-            } catch (e) {
-                // Falls Directory Listing deaktiviert oder CORS blockiert ist, Fallback nutzen
-            } finally {
-                mixtapesLoaded = true;
-            }
-            return MIXTAPES;
-        }
-
+        let shuffleQueue = [];
+        let lastPlayedUrl = null;
         let musicStarted = false;
         let userMuted = false;
-        let lastMixtapeIndex = -1;
         let lastRecipeKey = null;
+        let activeLoadPromise = null;
+
         const bgMusic = document.getElementById('bg-music');
         const musicToggleBtn = document.getElementById('music-toggle-btn');
 
-        function pickRandomMixtape() {
-            if (!Array.isArray(MIXTAPES) || MIXTAPES.length === 0) return null;
-            if (MIXTAPES.length === 1) {
-                lastMixtapeIndex = 0;
-                return MIXTAPES[0];
-            }
-            let nextIndex = Math.floor(Math.random() * MIXTAPES.length);
-            if (nextIndex === lastMixtapeIndex) {
-                nextIndex = (nextIndex + 1) % MIXTAPES.length;
-            }
-            lastMixtapeIndex = nextIndex;
-            return MIXTAPES[nextIndex];
+        function isAudioUrl(href) {
+            if (!href) return false;
+            const cleanPath = href.split("?")[0].split("#")[0].toLowerCase();
+            return AUDIO_EXTS.some(ext => cleanPath.endsWith(ext));
         }
 
-        function playTrack(url, forceNewSource) {
-            if (!url) return;
-            if (forceNewSource || !bgMusic.getAttribute('src')) {
-                bgMusic.setAttribute('src', url);
-                bgMusic.load();
+        function setMixtapePool(urls) {
+            const unique = [];
+            urls.forEach(u => {
+                if (typeof u !== "string") return;
+                const trimmed = u.trim();
+                if (!trimmed) return;
+                try {
+                    const resolved = new URL(trimmed, MIXTAPE_DIR_URL).href;
+                    if (!unique.includes(resolved)) unique.push(resolved);
+                } catch (e) {}
+            });
+            if (unique.length > 0) {
+                const sameAsBefore =
+                    unique.length === MIXTAPES.length &&
+                    unique.every((val, idx) => val === MIXTAPES[idx]);
+                MIXTAPES = unique;
+                if (!sameAsBefore) {
+                    shuffleQueue = [];
+                }
             }
+        }
+
+        function refillShuffleQueue() {
+            const pool = Array.isArray(MIXTAPES) ? MIXTAPES.filter(Boolean) : [];
+            if (pool.length === 0) {
+                shuffleQueue = [];
+                return;
+            }
+            const copy = [...pool];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            if (copy.length > 1 && copy[copy.length - 1] === lastPlayedUrl) {
+                const swapIdx = Math.floor(Math.random() * (copy.length - 1));
+                [copy[copy.length - 1], copy[swapIdx]] = [copy[swapIdx], copy[copy.length - 1]];
+            }
+            shuffleQueue = copy;
+        }
+
+        function nextShuffleMixtape() {
+            if (shuffleQueue.length === 0) {
+                refillShuffleQueue();
+            }
+            if (shuffleQueue.length === 0) return null;
+            const chosen = shuffleQueue.pop();
+            lastPlayedUrl = chosen;
+            return chosen;
+        }
+
+        async function fetchFromDirectoryListing() {
+            const bustDirUrl = MIXTAPE_DIR_URL + (MIXTAPE_DIR_URL.includes("?") ? "&" : "?") + "v=" + Date.now();
+            const resp = await fetch(bustDirUrl, { cache: "no-store" });
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            const html = await resp.text();
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            const links = Array.from(doc.querySelectorAll("a[href]"));
+            const found = [];
+            links.forEach(a => {
+                const href = (a.getAttribute("href") || "").trim();
+                if (!href || href.startsWith("?") || href.startsWith("#") || href === "../" || href === "/") return;
+                if (isAudioUrl(href)) {
+                    try {
+                        found.push(new URL(href, MIXTAPE_DIR_URL).href);
+                    } catch (e) {}
+                }
+            });
+            return found;
+        }
+
+        async function fetchFromManifestJson() {
+            const bustJsonUrl = MIXTAPE_MANIFEST_URL + (MIXTAPE_MANIFEST_URL.includes("?") ? "&" : "?") + "v=" + Date.now();
+            const resp = await fetch(bustJsonUrl, { cache: "no-store" });
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            const data = await resp.json();
+            if (!Array.isArray(data)) return [];
+            return data.filter(item => typeof item === "string" && isAudioUrl(item));
+        }
+
+        // Holt bei jedem Aufruf frisch die aktuelle Dateiliste aus /mixtapes/
+        async function loadMixtapesFromDirectory(forceRefresh) {
+            if (activeLoadPromise && !forceRefresh) {
+                return activeLoadPromise;
+            }
+            activeLoadPromise = (async () => {
+                try {
+                    const dirFiles = await fetchFromDirectoryListing();
+                    if (dirFiles.length > 0) {
+                        setMixtapePool(dirFiles);
+                        return MIXTAPES;
+                    }
+                } catch (e) {
+                    // Directory Listing ggf. nicht aktiv -> Manifest prüfen
+                }
+
+                try {
+                    const manifestFiles = await fetchFromManifestJson();
+                    if (manifestFiles.length > 0) {
+                        setMixtapePool(manifestFiles);
+                        return MIXTAPES;
+                    }
+                } catch (e) {
+                    // Kein Manifest vorhanden -> Fallback beibehalten
+                }
+
+                return MIXTAPES;
+            })();
+
+            try {
+                return await activeLoadPromise;
+            } finally {
+                activeLoadPromise = null;
+            }
+        }
+
+        function playTrack(url) {
+            if (!url) return;
+            const bustUrl = url + (url.includes("?") ? "&" : "?") + "t=" + Date.now();
+            bgMusic.pause();
+            bgMusic.removeAttribute("src");
+            bgMusic.setAttribute("src", bustUrl);
+            bgMusic.load();
+
             if (userMuted) {
                 musicToggleBtn.style.display = 'flex';
                 musicToggleBtn.innerHTML = '🔇';
                 return;
             }
+
             bgMusic.play().then(() => {
                 musicStarted = true;
                 musicToggleBtn.style.display = 'flex';
@@ -1551,16 +1633,12 @@
                 musicToggleBtn.innerHTML = '🔇';
                 return;
             }
-            await loadMixtapesFromDirectory();
-            if (!bgMusic.getAttribute('src')) {
-                const firstTrack = pickRandomMixtape();
-                if (firstTrack) {
-                    bgMusic.setAttribute('src', firstTrack);
-                    bgMusic.load();
-                }
-            }
+            await loadMixtapesFromDirectory(true);
             if (!musicStarted && bgMusic.paused) {
-                playTrack(bgMusic.getAttribute('src'), false);
+                const firstTrack = nextShuffleMixtape();
+                if (firstTrack) {
+                    playTrack(firstTrack);
+                }
             } else if (!bgMusic.paused) {
                 musicStarted = true;
                 musicToggleBtn.style.display = 'flex';
@@ -1575,35 +1653,31 @@
                 return;
             }
             lastRecipeKey = recipeKey;
-            await loadMixtapesFromDirectory();
-            const nextTrack = pickRandomMixtape();
+            await loadMixtapesFromDirectory(true);
+            const nextTrack = nextShuffleMixtape();
             if (nextTrack) {
-                playTrack(nextTrack, true);
+                playTrack(nextTrack);
             }
         }
 
-        // Auch beim Ende eines Tracks automatisch das nächste zufällige Mixtape starten
         bgMusic.addEventListener('ended', async function() {
             if (userMuted) return;
-            await loadMixtapesFromDirectory();
-            const nextTrack = pickRandomMixtape();
+            await loadMixtapesFromDirectory(true);
+            const nextTrack = nextShuffleMixtape();
             if (nextTrack) {
-                playTrack(nextTrack, true);
+                playTrack(nextTrack);
             }
         });
 
-        // Beim Laden der Seite bereits die Verzeichnisliste vorab einlesen
         window.addEventListener('DOMContentLoaded', () => {
-            loadMixtapesFromDirectory();
+            loadMixtapesFromDirectory(true);
         });
 
         function startApp() {
-            // Sanft nach unten scrollen
             document.getElementById('cookbook-content').scrollIntoView({behavior: 'smooth'});
             ensureMusicPlaying();
         }
 
-        // Bei jedem Wechsel auf ein anderes Rezept per Zufall ein anderes Mixtape starten
         document.addEventListener('click', function(e) {
             if (e.target.closest('#music-toggle-btn') || e.target.closest('.landing-page')) {
                 return;
@@ -1636,15 +1710,18 @@
         function toggleMusic() {
             if (bgMusic.paused) {
                 userMuted = false;
-                if (!bgMusic.getAttribute('src')) {
-                    const track = pickRandomMixtape();
-                    if (track) bgMusic.setAttribute('src', track);
-                }
-                bgMusic.play().then(() => {
-                    musicStarted = true;
-                    musicToggleBtn.innerHTML = '🔊';
-                }).catch(() => {
-                    musicToggleBtn.innerHTML = '🔇';
+                loadMixtapesFromDirectory(true).then(() => {
+                    const track = nextShuffleMixtape();
+                    if (track) {
+                        playTrack(track);
+                        return;
+                    }
+                    bgMusic.play().then(() => {
+                        musicStarted = true;
+                        musicToggleBtn.innerHTML = '🔊';
+                    }).catch(() => {
+                        musicToggleBtn.innerHTML = '🔇';
+                    });
                 });
             } else {
                 userMuted = true;
