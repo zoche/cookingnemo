@@ -504,6 +504,14 @@
                 <h3>Inhaltsverzeichnis</h3>
                 <div class="filter-bar toc-filter-bar" id="recipe-filter-bar">
                     <button type="button" class="filter-btn active" data-filter="all">Alle Rezepte</button>
+                    <button type="button" class="filter-btn" data-filter="wok">🔥 Wok</button>
+                    <button type="button" class="filter-btn" data-filter="indisch">🪷 Indisch</button>
+                    <button type="button" class="filter-btn" data-filter="schnellkochtopf">💨 Schnellkochtopf</button>
+                    <button type="button" class="filter-btn" data-filter="klassiker">⭐ Klassiker</button>
+                    <button type="button" class="filter-btn" data-filter="fermentation">🫧 Fermentation</button>
+                    <button type="button" class="filter-btn" data-filter="backen">🥖 Backen</button>
+                    <button type="button" class="filter-btn" data-filter="pasta">🍝 Pasta</button>
+                    <button type="button" class="filter-btn" data-filter="italienisch">🇮🇹 Italienisch</button>
                     <button type="button" class="filter-btn" data-filter="spicy">🌶️ Scharf</button>
                     <button type="button" class="filter-btn" data-filter="mild">Nicht scharf</button>
                     <button type="button" class="filter-btn" data-filter="veg">🌱 Vegetarisch</button>
@@ -551,13 +559,36 @@
             </aside>
 
             <main>
+                <div class="filter-bar top-filter-bar" id="main-recipe-filter-bar" aria-label="Rezepte nach Kategorie filtern">
+                    <button type="button" class="filter-btn active" data-filter="all">Alle Rezepte</button>
+                    <button type="button" class="filter-btn" data-filter="wok">🔥 Wok</button>
+                    <button type="button" class="filter-btn" data-filter="indisch">🪷 Indisch</button>
+                    <button type="button" class="filter-btn" data-filter="schnellkochtopf">💨 Schnellkochtopf</button>
+                    <button type="button" class="filter-btn" data-filter="klassiker">⭐ Klassiker</button>
+                    <button type="button" class="filter-btn" data-filter="fermentation">🫧 Fermentation</button>
+                    <button type="button" class="filter-btn" data-filter="backen">🥖 Backen</button>
+                    <button type="button" class="filter-btn" data-filter="pasta">🍝 Pasta</button>
+                    <button type="button" class="filter-btn" data-filter="italienisch">🇮🇹 Italienisch</button>
+                    <button type="button" class="filter-btn" data-filter="spicy">🌶️ Scharf</button>
+                    <button type="button" class="filter-btn" data-filter="mild">Nicht scharf</button>
+                    <button type="button" class="filter-btn" data-filter="veg">🌱 Vegetarisch</button>
+                    <button type="button" class="filter-btn" data-filter="kaese">🧀 Käse</button>
+                    <button type="button" class="filter-btn" data-filter="gefluegel">🐓 Geflügel</button>
+                    <button type="button" class="filter-btn" data-filter="lamm">🐑 Lamm</button>
+                    <button type="button" class="filter-btn" data-filter="schwein">🐖 Schwein</button>
+                    <button type="button" class="filter-btn" data-filter="rind">🐂 Rind</button>
+                    <button type="button" class="filter-btn" data-filter="riesenkalmar">🦑 Riesenkalmar</button>
+                    <button type="button" class="filter-btn" data-filter="pottwal">🐋 Pottwal</button>
+                    <button type="button" class="filter-btn" data-filter="tiefsee">🌊 Tiefsee</button>
+                    <button type="button" class="filter-btn" data-filter="weck">🫙 WECK</button>
+                </div>
                 <div id="nemo-empty-state" style="display: none; background: var(--bg-card); border: 1px dashed var(--accent-gold); border-radius: 8px; padding: 2rem; text-align: center; margin-bottom: 2rem;">
     <h3 style="color: var(--accent-gold); margin-top: 0;">🧭 Logbuch der Nautilus – Kombüsen-Bericht</h3>
     <p id="nemo-empty-text" style="color: var(--text-main); margin-top: 0.75rem;"></p>
 </div><section id="kapitel-1">
                     <h2>Kapitel 1: Wok</h2>
                     
-                                        <h3 class="subcat-heading" data-subcat="veg">🌱 Vegetarisch</h3><div class="recipe-card" id="r-1-1" data-category="veg">
+                                        <h3 class="subcat-heading" data-subcat="veg">🌱 Vegetarisch</h3><div class="recipe-card" id="r-1-1" data-category="veg wok">
                         <h3>1.1 Shanghai-Style Sesame Noodles 🌱 🌶️</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2" value="2" step="0.5"> | Aktive Zeit: ca. 15 Min.</div>
                         <img src="shanghai-noodles.jpg" alt="Shanghai Noodles" class="recipe-photo" onerror="this.style.display='none'">
@@ -576,7 +607,7 @@
                         <p style="font-size:0.85rem; color:var(--text-muted); margin-top:10px;">* (% des Gesamtgewichts: Nudeln)</p>
                     </div>
 
-                    <div class="recipe-card" id="r-1-3" data-category="veg">
+                    <div class="recipe-card" id="r-1-3" data-category="veg wok">
                         <h3>1.2 Egg Fried Rice (Einfacher Wok-Bratreis mit Ei) 🌱 🥚</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2" value="2" step="0.5"></div>
                         <img src="egg-fried-rice.jpg" alt="Egg Fried Rice" class="recipe-photo" onerror="this.style.display='none'">
@@ -594,7 +625,7 @@
 </table>
                     </div>
 
-                    <div class="recipe-card" id="r-1-4" data-category="veg">
+                    <div class="recipe-card" id="r-1-4" data-category="veg wok">
                         <h3>1.3 Fish-fragrant Aubergines (Yuxiang Qiezi) 🌱 🌶️</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2" value="2" step="0.5"></div>
                         <img src="yuxiang-qiezi.jpg" alt="Yuxiang Qiezi" class="recipe-photo" onerror="this.style.display='none'">
@@ -614,7 +645,7 @@
                                             <p class="recipe-source"><strong>Quelle:</strong> Dunlop, Fuchsia, <em>The Food of Sichuan</em>, Bloomsbury Publishing, 2019, 266.</p>
                     </div>
 
-                    <div class="recipe-card" id="r-1-2" data-category="veg">
+                    <div class="recipe-card" id="r-1-2" data-category="veg wok">
                         <h3>1.4 Dry-fried Aale aus Shiitake (Vegetarisch) 🌱 🌶️</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2" value="2" step="0.5"></div>
                         <img src="dry-fried-aale.jpg" alt="Dry Fried Aale" class="recipe-photo" onerror="this.style.display='none'">
@@ -633,7 +664,7 @@
                                             <p class="recipe-source"><strong>Quelle:</strong> Dunlop, Fuchsia, <em>The Food of Sichuan</em>, Bloomsbury Publishing, 2019.</p>
                     </div>
 
-                    <h3 class="subcat-heading" data-subcat="gefluegel">🐓 Geflügel</h3><div class="recipe-card" id="r-1-13" data-category="gefluegel">
+                    <h3 class="subcat-heading" data-subcat="gefluegel">🐓 Geflügel</h3><div class="recipe-card" id="r-1-13" data-category="gefluegel wok">
                         <h3>1.5 Chongqing Chicken with Chillies (Lazi Ji) 🐓 🌶️</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="3" value="3" step="0.5"> | Aktive Zeit: ca. 35 Min. (+ 10–15 Min. Marinieren)</div>
                         <img src="chongqing-chicken.jpg" alt="Chongqing Chicken with Chillies" class="recipe-photo" onerror="this.style.display='none'">
@@ -654,7 +685,7 @@
                         <p class="recipe-source"><strong>Quelle:</strong> Dunlop, Fuchsia, <em>The Food of Sichuan</em>, Bloomsbury Publishing, 2019, 196–198.</p>
                     </div>
 
-                    <div class="recipe-card" id="r-1-5" data-category="gefluegel">
+                    <div class="recipe-card" id="r-1-5" data-category="gefluegel wok">
                         <h3>1.6 Chicken with Basil, Chiles, and Fish Sauce 🐓 🌶️</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="4" value="4" step="0.5"> | Aktive Zeit: ca. 30 Min.</div>
                         <img src="chicken-basil.jpg" alt="Chicken with Basil, Chiles, and Fish Sauce" class="recipe-photo" onerror="this.style.display='none'">
@@ -674,7 +705,7 @@
                                             <p class="recipe-source"><strong>Quelle:</strong> López-Alt, J. Kenji, <em>The Wok: Recipes and Techniques</em>, W. W. Norton &amp; Company, 2022.</p>
                     </div>
 
-                    <div class="recipe-card" id="r-1-6" data-category="gefluegel">
+                    <div class="recipe-card" id="r-1-6" data-category="gefluegel wok">
                         <h3>1.7 Gong Bao Chicken mit Erdnüssen (Gongbao Jiding) 🐓 🌶️ 🥜</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2" value="2" step="0.5"> | Aktive Zeit: ca. 15 Min.</div>
                         <img src="gong-bao-chicken.jpg" alt="Gong Bao Chicken" class="recipe-photo" onerror="this.style.display='none'">
@@ -701,7 +732,7 @@
                                             <p class="recipe-source"><strong>Quelle:</strong> Dunlop, Fuchsia, <em>The Food of Sichuan</em>, Bloomsbury Publishing, 2019, 182.</p>
                     </div>
 
-                    <div class="recipe-card" id="r-1-7" data-category="gefluegel">
+                    <div class="recipe-card" id="r-1-7" data-category="gefluegel wok">
                         <h3>1.8 Chicken in a Delicate Vinegar Sauce (Culiu Ji) 🐓 🌶️</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2" value="2" step="0.5"> | Aktive Zeit: ca. 20 Min.</div>
                         <img src="culiu-ji.jpg" alt="Chicken in a Delicate Vinegar Sauce" class="recipe-photo" onerror="this.style.display='none'">
@@ -721,7 +752,7 @@
                         <p class="recipe-source"><strong>Quelle:</strong> Dunlop, Fuchsia, <em>The Food of Sichuan</em>, Bloomsbury Publishing, 2019, 189.</p>
                     </div>
 
-                    <h3 class="subcat-heading" data-subcat="rind">🐂 Rind</h3><div class="recipe-card" id="r-1-8" data-category="rind">
+                    <h3 class="subcat-heading" data-subcat="rind">🐂 Rind</h3><div class="recipe-card" id="r-1-8" data-category="rind wok">
                         <h3>1.9 Pad Krapao Neua 🐂 🌶️</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2.5" value="2.5" step="0.5"> | Aktive Zeit: ca. 10 Min.</div>
                         <img src="pad-krapao.jpg" alt="Pad Krapao" class="recipe-photo" onerror="this.style.display='none'">
@@ -739,7 +770,7 @@
                                             <p class="recipe-source"><strong>Quelle:</strong> López-Alt, J. Kenji, <em>The Wok: Recipes and Techniques</em>, W. W. Norton &amp; Company, 2022.</p>
                     </div>
 
-                    <div class="recipe-card" id="r-1-9" data-category="rind">
+                    <div class="recipe-card" id="r-1-9" data-category="rind wok">
                         <h3>1.10 Dan Dan Nudeln (Sichuan-Style) 🐂 🌶️</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2.5" value="2.5" step="0.5"></div>
                         <img src="dan-dan-nudeln.jpg" alt="Dan Dan Nudeln" class="recipe-photo" onerror="this.style.display='none'">
@@ -759,7 +790,7 @@
                                             <p class="recipe-source"><strong>Quelle:</strong> Dunlop, Fuchsia, <em>The Food of Sichuan</em>, Bloomsbury Publishing, 2019.</p>
                     </div>
 
-                    <div class="recipe-card" id="r-1-10" data-category="rind">
+                    <div class="recipe-card" id="r-1-10" data-category="rind wok">
                         <h3>1.11 Mapo Tofu 🐂 🌶️</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2.5" value="2.5" step="0.5"></div>
                         <img src="mapo-tofu.jpg" alt="Mapo Tofu" class="recipe-photo" onerror="this.style.display='none'">
@@ -778,7 +809,7 @@
                                             <p class="recipe-source"><strong>Quelle:</strong> Dunlop, Fuchsia, <em>The Food of Sichuan</em>, Bloomsbury Publishing, 2019.</p>
                     </div>
 
-                    <div class="recipe-card" id="r-1-11" data-category="rind">
+                    <div class="recipe-card" id="r-1-11" data-category="rind wok">
                         <h3>1.12 Sichuan-Style Grüne Bohnen (Gan Bian Si Ji Dou) 🐂 🌶️</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2.5" value="2.5" step="0.5"></div>
                         <img src="sichuan-bohnen.jpg" alt="Sichuan Bohnen" class="recipe-photo" onerror="this.style.display='none'">
@@ -797,7 +828,7 @@
                                             <p class="recipe-source"><strong>Quelle:</strong> Dunlop, Fuchsia, <em>The Food of Sichuan</em>, Bloomsbury Publishing, 2019.</p>
                     </div>
 
-                    <div class="recipe-card" id="r-1-12" data-category="rind">
+                    <div class="recipe-card" id="r-1-12" data-category="rind wok">
                         <h3>1.13 Sweet &amp; Sour Beef Wok 🐂 🍍</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2" value="2" step="0.5"> | Aktive Zeit: ca. 15 Min.</div>
                         <img src="sweet-sour-beef.jpg" alt="Sweet &amp; Sour Beef Wok" class="recipe-photo" onerror="this.style.display='none'">
@@ -816,7 +847,7 @@
 
                 <section id="kapitel-2">
                     <h2>Kapitel 2: Indisch</h2>
-                    <h3 class="subcat-heading" data-subcat="gefluegel">🐓 Geflügel</h3><div class="recipe-card" id="r-1-14" data-category="gefluegel">
+                    <h3 class="subcat-heading" data-subcat="gefluegel">🐓 Geflügel</h3><div class="recipe-card" id="r-1-14" data-category="gefluegel indisch">
                         <h3>1.14 Hühnercurry mit Pistazien (<em>Pista Murgh · Delhi</em>) 🐓 🌶️</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="4" value="4" step="0.5"> | Garzeit: ca. 15–20 Min. (+ Brühe &amp; Pistazien-Vorbereitung)</div>
                         <img src="pista-murgh.jpg" alt="Hühnercurry mit Pistazien (Pista Murgh · Delhi)" class="recipe-photo" onerror="this.style.display='none'">
@@ -842,7 +873,7 @@
                 <section id="kapitel-3">
                     <h2>Kapitel 3: Gerichte aus dem 10-Liter-Schnellkochtopf</h2>
                     
-                    <h3 class="subcat-heading" data-subcat="veg">🌱 Vegetarisch</h3><div class="recipe-card" id="r-2-4" data-category="veg weck">
+                    <h3 class="subcat-heading" data-subcat="veg">🌱 Vegetarisch</h3><div class="recipe-card" id="r-2-4" data-category="veg weck schnellkochtopf italienisch">
                         <h3>2.4 Arrabbiata-Konzentrat (8-Schritte Maillard-Workflow) 🌱 🌶️ 🫙</h3>
                         <div class="recipe-meta">Ansatz: <input type="number" class="portion-input" data-base-portions="1" value="1" step="0.5"> (8-kg-Batch)</div>
                         <img src="arrabbiata.jpg" alt="Arrabbiata" class="recipe-photo" onerror="this.style.display='none'">
@@ -862,7 +893,7 @@
                         <p style="font-size:0.85rem; color:var(--text-muted); margin-top:10px;">* (% des Gesamtgewichts: Zwiebeln. <strong>Am Serviertag:</strong> 3150 g Passata auf 1000 g Zwiebel-Einwaage aufkochen, ergibt perfekten Ziel-Salzgehalt von 0,86 %)</p>
                     </div>
 
-                                    <div class="recipe-card" id="r-2-5" data-category="veg">
+                                    <div class="recipe-card" id="r-2-5" data-category="veg schnellkochtopf italienisch">
                         <h3>2.5 Risotto alla Milanese 🌱</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="4" value="4" step="0.5"> | Zubereitungszeit: ca. 25 Min. | Schnellkochtopf: Garstufe 1, 5 Min.</div>
                         <img src="risotto-milanese.jpg" alt="Risotto alla Milanese" class="recipe-photo" onerror="this.style.display='none'">
@@ -880,7 +911,7 @@
                         <p class="recipe-source"><strong>Quelle:</strong> Fissler Rezeptgalerie (Pasta / Reis), <em>Risotto alla Milanese</em>.</p>
                     </div>
 
-                <h3 class="subcat-heading" data-subcat="rind">🐂 Rind</h3><div class="recipe-card" id="r-2-1" data-category="rind">
+                <h3 class="subcat-heading" data-subcat="rind">🐂 Rind</h3><div class="recipe-card" id="r-2-1" data-category="rind schnellkochtopf">
                         <h3>2.1 Bohnensuppe à la Michael 🐂 🐖 🌶️</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="15" value="15" step="1"> (großer Ansatz)</div>
                         <img src="bohneneintopf.jpg" alt="Bohneneintopf" class="recipe-photo" onerror="this.style.display='none'">
@@ -895,7 +926,7 @@
 </table>
                     </div>
                     
-                    <div class="recipe-card" id="r-2-3" data-category="rind">
+                    <div class="recipe-card" id="r-2-3" data-category="rind schnellkochtopf">
                         <h3>2.3 Großes Chili con Carne (Vorratsansatz) 🐂 🌶️</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="15" value="15" step="1"> (großer Ansatz)</div>
                         <img src="chili-con-carne.jpg" alt="Chili con Carne" class="recipe-photo" onerror="this.style.display='none'">
@@ -910,7 +941,7 @@
 </table>
                     </div>
                     
-                                        <div class="recipe-card" id="r-2-6" data-category="rind">
+                                        <div class="recipe-card" id="r-2-6" data-category="rind schnellkochtopf">
                         <h3>2.6 Chili con carne mit Reis (Etagengaren im Fissler) 🐂 🌶️ 🍚</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="4" value="4" step="0.5"> | Zubereitungszeit: ca. 40 Min. | Schnellkochtopf: Garstufe 2, 6 Min. (Etagengaren mit Dämpfeinsatz)</div>
                         <img src="chili-con-carne-reis.jpg" alt="Chili con carne mit Reis" class="recipe-photo" onerror="this.style.display='none'">
@@ -933,7 +964,7 @@
                <section id="kapitel-4">
                     <h2>Kapitel 4: Klassiker und Grundrezepte</h2>
                     
-                   <div class="recipe-card" id="r-3-1" data-category="veg weck">
+                   <div class="recipe-card" id="r-3-1" data-category="veg weck klassiker italienisch">
                         <h3>3.1 Original Ligurisches Pesto (Consorzio Genovese) 🌱 🧀 🫙</h3>
                         <div class="recipe-meta">Ansatz: <input type="number" class="portion-input" data-base-portions="1" value="1" step="0.5">x (24 WECK-Gläser à 160 ml · Kalt-Mazeration &amp; Vakuum-Versiegelung · Hinweis: ca. doppelte Mengen Käse und Pinienkerne gegenüber klassischem Ligurischem Pesto)</div>
                         <table class="modernist">
@@ -950,7 +981,7 @@
                         <p style="font-size:0.85rem; color:var(--text-muted); margin-top:10px;">* (% des Gesamtgewichts: Basilikumblätter · Ca. doppelte Mengen Käse und Pinienkerne im Verhältnis zum Basilikum gegenüber klassischem Ligurischem Pesto.)</p>
                     </div>
 
-                    <div class="recipe-card" id="r-3-2" data-category="veg">
+                    <div class="recipe-card" id="r-3-2" data-category="veg klassiker italienisch">
                         <h3>3.2 Capt. Nemo's Pesto 🌱 🧀 🫙</h3>
                         <div class="recipe-meta">Ansatz: <input type="number" class="portion-input" data-base-portions="1" value="1" step="0.5">x (Hochviskositäts-Emulsion)</div>
                         <img src="pesto.jpg" alt="Pesto" class="recipe-photo" onerror="this.style.display='none'">
@@ -964,7 +995,7 @@
 </table>
                     </div>
 
-                    <div class="recipe-card" id="r-3-3" data-category="veg">
+                    <div class="recipe-card" id="r-3-3" data-category="veg klassiker">
                         <h3>3.3 Curry-Ketchup für Pommes Frites 🌱 🌶️</h3>
                         <div class="recipe-meta">Ansatz: <input type="number" class="portion-input" data-base-portions="1" value="1" step="0.5">x</div>
                         <img src="curry-ketchup.jpg" alt="Curry Ketchup" class="recipe-photo" onerror="this.style.display='none'">
@@ -979,7 +1010,7 @@
 </table>
                     </div>
 
-                    <div class="recipe-card" id="r-3-4" data-category="veg">
+                    <div class="recipe-card" id="r-3-4" data-category="veg klassiker">
                         <h3>3.4 Überbackene Festtagssuppe (Zwiebelsuppe) 🌱 🧀</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="6" value="6" step="1"> | Vorbereitungszeit: 20 Min. | Garzeit: 20 Min.</div>
                         <img src="festtagssuppe.jpg" alt="Überbackene Festtagssuppe" class="recipe-photo" onerror="this.style.display='none'">
@@ -998,7 +1029,7 @@
                         <p class="recipe-source"><strong>Quelle:</strong> Überbackene Festtagssuppe (Zwiebelsuppe).</p>
                     </div>
 
-                    <div class="recipe-card" id="r-3-5" data-category="veg kaese">
+                    <div class="recipe-card" id="r-3-5" data-category="veg kaese klassiker">
                         <h3>3.5 Schweizer Käsefondue de luxe 🌱 🧀</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="6" value="6" step="1"> | Fertig in: 45 Min. | Equipment: Caquelon, Rechaud (Brennpaste), Fonduegabeln, Holzlöffel</div>
                         <img src="schweizer-kaesefondue.jpg" alt="Schweizer Käsefondue de luxe" class="recipe-photo" onerror="this.style.display='none'">
@@ -1047,7 +1078,7 @@
                 <section id="kapitel-5">
                     <h2>Kapitel 5: Fermentation</h2>
                     
-                    <div class="recipe-card" id="r-4-1" data-category="veg">
+                    <div class="recipe-card" id="r-4-1" data-category="veg fermentation">
                         <h3>4.1 Milder Naturjoghurt (Bio-Heumilch &amp; L. acidophilus / B. bifidum) 🌱 🥛</h3>
                         <div class="recipe-meta">Ansatz: <input type="number" class="portion-input" data-base-portions="4" value="4" step="0.5"> Liter | Equipment: Kenwood Küchenmaschine &amp; Gaggenau EB 333 (38 °C) | Fermentation: 10 Std. (+ 12 Std. Kältereifung)</div>
                         <img src="naturjoghurt.jpg" alt="Milder Naturjoghurt" class="recipe-photo" onerror="this.style.display='none'">
@@ -1066,7 +1097,7 @@
                         <p style="font-size:0.85rem; color:var(--text-muted); margin-top:10px;">* (% des Gesamtgewichts der Hauptzutat: Bio-Heumilch = 4.000 g · Die Startermenge von 7,5 % [300 g auf 4 l Milch] sorgt bei der kürzeren Fermentationszeit von 10 Stunden bei 38 °C für ein zuverlässiges Dicklegen und ein besonders mildes Aroma.)</p>
                     </div>
 
-                    <div class="recipe-card" id="r-4-2" data-category="veg">
+                    <div class="recipe-card" id="r-4-2" data-category="veg fermentation">
                         <h3>4.2 Fermentierte Floral-Citrus-Chilisauce (mit Charapita) 🌱 🌶️</h3>
                         <div class="recipe-meta">Dauer: 4-6 Wochen | Basis: <input type="number" class="portion-input" data-base-portions="1" value="1" step="0.5">x (Ansatz)</div>
                         <img src="chilisauce.jpg" alt="Chilisauce" class="recipe-photo" onerror="this.style.display='none'">
@@ -1090,7 +1121,7 @@
                 <section id="kapitel-6">
                     <h2>Kapitel 6: Backen und Teige</h2>
                     
-                                        <h3 class="subcat-heading" data-subcat="veg">🌱 Vegetarisch</h3><div class="recipe-card" id="r-5-1" data-category="veg">
+                                        <h3 class="subcat-heading" data-subcat="veg">🌱 Vegetarisch</h3><div class="recipe-card" id="r-5-1" data-category="veg backen">
                         <h3>5.1 Baguettes nach Anis Bouabsa (55 Std.) 🌱 🥖</h3>
                         <div class="recipe-meta">Ergibt: <input type="number" class="portion-input" data-base-portions="4" value="4" step="1"> Baguettes</div>
                         <img src="baguettes.jpg" alt="Baguettes" class="recipe-photo" onerror="this.style.display='none'">
@@ -1108,7 +1139,7 @@
                                             <p class="recipe-source"><strong>Quelle:</strong> Bouabsa, Anis (Au Duc de la Chapelle, Paris).</p>
                     </div>
 
-                    <div class="recipe-card" id="r-5-2" data-category="veg">
+                    <div class="recipe-card" id="r-5-2" data-category="veg backen italienisch">
                         <h3>5.2 Pizzateig aus 100% Biga (Dietmar Kappl) 🌱 🍕</h3>
                         <div class="recipe-meta">Ergibt: <input type="number" class="portion-input" data-base-portions="6" value="6" step="1"> Teiglinge | Quelle: <a href="http://www.homebaking.at/pizzateig-aus-100-biga/" target="_blank" style="color:var(--accent-gold); text-decoration:none;">homebaking.at</a></div>
                         <img src="pizzateig.jpg" alt="Pizzateig aus 100% Biga" class="recipe-photo" onerror="this.style.display='none'">
@@ -1126,7 +1157,7 @@
                         <p style="font-size:0.85rem; color:var(--text-muted); margin-top:10px;">* (% des Gesamtgewichts: Mehl im Biga = 100%)</p>
                     </div>
 
-                    <div class="recipe-card" id="r-5-3" data-category="veg">
+                    <div class="recipe-card" id="r-5-3" data-category="veg backen italienisch">
                         <h3>5.3 Weltmeister-Pizzateig (Lorenzo) 🌱 🍕</h3>
                         <div class="recipe-meta">Ergibt: <input type="number" class="portion-input" data-base-portions="6" value="6" step="1"> Teiglinge à ~300g | Video: <a href="https://youtu.be/43tuAuwLZrg" target="_blank" style="color:var(--accent-gold); text-decoration:none;">YouTube ansehen</a></div>
                         <img src="weltmeister-pizza.jpg" alt="Weltmeister-Pizza" class="recipe-photo" onerror="this.style.display='none'">
@@ -1144,7 +1175,7 @@
                         <p style="font-size:0.85rem; color:var(--text-muted); margin-top:10px;">* (% des Gesamtgewichts: Mehl-Gesamtmenge = 100%)</p>
                     </div>
 
-                    <div class="recipe-card" id="r-5-5" data-category="veg">
+                    <div class="recipe-card" id="r-5-5" data-category="veg backen">
                         <h3>5.4 Grundrezept Quiche-Teig (inkl. Blindbacken) 🌱 🥧</h3>
                         <div class="recipe-meta">Ergibt: <input type="number" class="portion-input" data-base-portions="1" value="1" step="0.5"> Tarte-/Quicheform (Ø 26–28 cm) | Aktive Zeit: ca. 10 Min. (+ 60 Min. Kühlung &amp; 20 Min. Blindbacken)</div>
                         <img src="quiche-teig.jpg" alt="Grundrezept Quiche-Teig" class="recipe-photo" onerror="this.style.display='none'">
@@ -1162,7 +1193,7 @@
                         <p class="recipe-source"><strong>Quelle:</strong> Büngener, Jürgen / Ottersbach, Judith, <em>Quiche – Rezepte und Tipps</em>, Essen &amp; Trinken.</p>
                     </div>
 
-                    <div class="recipe-card" id="r-5-4" data-category="veg">
+                    <div class="recipe-card" id="r-5-4" data-category="veg backen">
                         <h3>5.5 Aprikosen-Quiche (Claudia) 🌱 🥧 🧀</h3>
                         <div class="recipe-meta">Ergibt: <input type="number" class="portion-input" data-base-portions="1" value="1" step="0.5"> Pieform (Ø 30 cm) | Zeit: ca. 1,5 Std.</div>
                         <img src="aprikosen-quiche.jpg" alt="Aprikosen-Quiche" class="recipe-photo" onerror="this.style.display='none'">
@@ -1180,7 +1211,7 @@
                         <p class="recipe-source"><strong>Quelle:</strong> Claudias Quicherezept (2017).</p>
                     </div>
 
-                    <div class="recipe-card" id="r-5-6" data-category="veg">
+                    <div class="recipe-card" id="r-5-6" data-category="veg backen">
                         <h3>5.7 Kaiserschmarrn – Tiroler Landgasthofrezept 🌱 🥞</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="4" value="4" step="1"> | Equipment: Ofenfeste Pfanne &amp; Backofen (180 °C) | Marinierzeit: mind. 1 Tag</div>
                         <img src="kaiserschmarrn.jpg" alt="Kaiserschmarrn" class="recipe-photo" onerror="this.style.display='none'">
@@ -1198,7 +1229,7 @@
                         <p style="font-size:0.85rem; color:var(--text-muted); margin-top:10px;">* (% des Gesamtgewichts der Hauptzutat: Weizenmehl = 250 g · Richtwerte für Stück-/Volumenangaben: 6 Eigelb ≈ 120 g, 6 Eiweiß ≈ 210 g, 1 Pck. Vanillezucker ≈ 8 g, 1 geh. EL Zucker ≈ 15 g, 5 EL Rum ≈ 75 g, 500 ml Milch ≈ 500 g, 6 TL Zucker ≈ 30 g, 4 TL Puderzucker ≈ 15 g)</p>
                         <p class="recipe-source"><strong>Quellen:</strong> saschabroich, <em>Kaiserschmarrn – Tiroler Landgasthofrezept</em>, Chefkoch.de (<a href="https://www.chefkoch.de/rezepte/1031841208350942/Kaiserschmarrn-Tiroler-Landgasthofrezept.html" target="_blank" style="color:var(--accent-gold); text-decoration:none;">chefkoch.de</a>) · KüchenGötter, <em>Kaiserschmarrn mit Rumrosinen</em> (<a href="https://www.kuechengoetter.de/rezepte/kaiserschmarrn-mit-rumrosinen-73051" target="_blank" style="color:var(--accent-gold); text-decoration:none;">kuechengoetter.de</a>).</p>
                     </div>
-                <h3 class="subcat-heading" data-subcat="schwein">🐖 Schwein</h3><div class="recipe-card" id="r-5-7" data-category="schwein">
+                <h3 class="subcat-heading" data-subcat="schwein">🐖 Schwein</h3><div class="recipe-card" id="r-5-7" data-category="schwein backen">
                         <h3>5.6 Quiche Lorraine 🐖 🥧 🧀</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="12" value="12" step="1"> Stücke (Form Ø 28 cm) | Backzeit: ca. 40 Min. (180 °C O/U) + Kühlruhe (ohne Blindbacken)</div>
                         <img src="quiche-lorraine.jpg" alt="Quiche Lorraine" class="recipe-photo" onerror="this.style.display='none'">
@@ -1220,7 +1251,7 @@
 
                 <section id="kapitel-7">
                     <h2>Kapitel 7: Pasta</h2>
-                    <div class="recipe-card" id="r-6-1" data-category="schwein">
+                    <div class="recipe-card" id="r-6-1" data-category="schwein pasta italienisch">
                         <h3>6.1 Traditional Carbonara (Rigatoni) 🐖 🍝 🧀</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2" value="2" step="0.5"> (2 große Hauptportionen / 4 Vorspeisen) | Hilfsmittel: Gewürzmühle oder Mörser</div>
                         <img src="traditional-carbonara.jpg" alt="Traditional Carbonara" class="recipe-photo" onerror="this.style.display='none'">
@@ -1360,7 +1391,7 @@
                         <p class="recipe-source"><strong>Quelle:</strong> Mausemausi, <em>Hüftsteak in einer feinen Cognac - Sahne - Soße</em>, Chefkoch.de (<a href="https://www.chefkoch.de/rezepte/1043361209303748/Hueftsteak-in-einer-feinen-Cognac-Sahne-Sosse.html" target="_blank" style="color:var(--accent-gold); text-decoration:none;">chefkoch.de</a>).</p>
                     </div>
 
-                    <h3 class="subcat-heading" data-subcat="tiefsee">🦑🐋 Tiefsee-Kombüse der Nautilus</h3><div class="recipe-card" id="r-7-6" data-category="tiefsee riesenkalmar pottwal">
+                    <h3 class="subcat-heading" data-subcat="tiefsee">🦑🐋 Tiefsee-Kombüse der Nautilus</h3><div class="recipe-card" id="r-7-6" data-category="tiefsee riesenkalmar pottwal schnellkochtopf">
     <h3>7.6 Riesenkalmar-Tentakel &amp; Pottwal-Schmorstück „20.000 Meilen unter dem Meer“ (mit <em>Vampyroteuthis infernalis</em>-Leuchtemulsion) 🦑 🐋 🌊 🌶️</h3>
     <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="8" value="8" step="1"> (Offiziersmesse der Nautilus) | Equipment: Fissler Vitavit (10L, Stufe 2) &amp; Gaggenau EB 333 (Salzkrusten-Finish) | Tiefe: 2.000 Faden</div>
     <img src="nautilus-riesenkalmar-pottwal.jpg" alt="Riesenkalmar-Tentakel &amp; Pottwal-Schmorstück mit Vampyroteuthis infernalis-Emulsion" class="recipe-photo" onerror="this.style.display='none'"><table class="modernist">
@@ -1439,7 +1470,7 @@
     <p class="recipe-source"><strong>Quelle:</strong> Bordbuch der <em>Nautilus</em>, Kombüsen-Archiv Kapitän Nemo (verfasst nach den Aufzeichnungen von Pierre Aronnax, 1870).</p>
 </div>
 
-<div class="recipe-card" id="r-7-8" data-category="tiefsee veg">
+<div class="recipe-card" id="r-7-8" data-category="tiefsee veg pasta">
     <h3>7.8 „Black Smoker“ Schwefelalgen-Tagliatelle mit Hydrothermal-Schaum &amp; Basalt-Salzkristallen 🌱 🌊 🌋</h3>
     <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="4" value="4" step="1"> | Equipment: Titan-Wok, Druck-Siphon, Zinn-Teller | Garzeit: 14 Min.</div>
     <img src="nautilus-black-smoker-tagliatelle.jpg" alt="Black Smoker Schwefelalgen-Tagliatelle mit Hydrothermal-Schaum" class="recipe-photo" onerror="this.style.display='none'">
@@ -1684,7 +1715,7 @@
                 <section id="kapitel-10">
                     <h2>Kapitel 10: WECK – Einkochen &amp; Vorrat 🫙</h2>
                     <h3 class="subcat-heading" data-subcat="weck">🫙 Lamm &amp; Einkochgläser</h3>
-                    <div class="recipe-card" id="r-9-1" data-category="weck lamm">
+                    <div class="recipe-card" id="r-9-1" data-category="weck lamm schnellkochtopf">
                         <h3>9.1 Lammgulasch mit Bohnen (im WECK-Glas) 🐑 🫙</h3>
                         <div class="recipe-meta">Ergibt: <input type="number" class="portion-input" data-base-portions="3.5" value="3.5" step="0.5"> WECK-Gläser (Sturzform à 580 ml) | Zubereitungszeit: 2 Std. (oder ~45 Min. mit Fissler) | Einkochen: WECK-Automat (100 °C · 120 Min.) oder Fissler Stufe 2 (117 °C · 40 Min.)</div>
                         <img src="lammgulasch-bohnen-weck.jpg" alt="Lammgulasch mit Bohnen im WECK-Glas" class="recipe-photo" onerror="this.style.display='none'">
@@ -1733,7 +1764,7 @@
                 </section>
             </main>
         </div>
-        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.32</span></footer>
+        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.35</span></footer>
     </div>
     
     <!-- PWA Service Worker Start -->
@@ -2178,84 +2209,108 @@
             }
         });
 
-        // Rezept-Filterlogik (reagiert auf data-category sowie 🌱 und 🌶️)
+        // Rezept-Filterlogik (synchron für obere Leiste und Inhaltsverzeichnis, inkl. Wok, Indisch, Schnellkochtopf, Klassiker, Fermentation, Backen, Pasta, Italienisch)
+        function applyRecipeFilter(filter) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.toggle('active', b.getAttribute('data-filter') === filter);
+            });
+
+            let visibleTotal = 0;
+
+            document.querySelectorAll('.recipe-card').forEach(card => {
+                const title = card.querySelector('h3')?.innerText || '';
+                const category = card.getAttribute('data-category') || '';
+                const cats = category.split(/\s+/).filter(Boolean);
+                const isVeg = cats.includes('veg') || title.includes('🌱');
+                const isSpicy = title.includes('🌶️');
+
+                let show = true;
+                if (filter === 'all') show = true;
+                else if (filter === 'veg') show = isVeg;
+                else if (filter === 'spicy') show = isSpicy;
+                else if (filter === 'mild') show = !isSpicy;
+                else if (filter === 'weck') show = cats.includes('weck') || title.includes('🫙');
+                else if (filter === 'lamm') show = cats.includes('lamm') || title.includes('🐑');
+                else if (filter === 'kaese') show = cats.includes('kaese') || title.includes('🧀');
+                else show = cats.includes(filter);
+
+                card.style.display = show ? '' : 'none';
+                if (show) visibleTotal++;
+            });
+
+            // Inhaltsverzeichnis-Einträge ebenfalls synchron mitfiltern
+            document.querySelectorAll('aside ul ul li').forEach(li => {
+                const link = li.querySelector('a');
+                if (!link) return;
+                const href = link.getAttribute('href') || '';
+                if (href.startsWith('#r-')) {
+                    const targetCard = document.querySelector(href);
+                    if (targetCard) {
+                        li.style.display = targetCard.style.display;
+                    }
+                }
+            });
+
+            // Übergeordnete Kapitel-Einträge im Inhaltsverzeichnis ausblenden, wenn kein Rezept darin sichtbar ist
+            document.querySelectorAll('aside > ul > li').forEach(topLi => {
+                const subItems = Array.from(topLi.querySelectorAll('ul li'));
+                if (subItems.length > 0) {
+                    const anyVisible = subItems.some(li => li.style.display !== 'none');
+                    topLi.style.display = anyVisible ? '' : 'none';
+                }
+            });
+
+            // Unterabschnitts-Überschriften im Inhaltsverzeichnis ausblenden, wenn danach keine sichtbaren Rezepte folgen
+            document.querySelectorAll('aside ul ul li.toc-subcat').forEach(subLi => {
+                let next = subLi.nextElementSibling;
+                let hasVisible = false;
+                while (next && !next.classList.contains('toc-subcat')) {
+                    if (next.style.display !== 'none') {
+                        hasVisible = true;
+                        break;
+                    }
+                    next = next.nextElementSibling;
+                }
+                subLi.style.display = hasVisible ? '' : 'none';
+            });
+
+            // Unterabschnitts-Überschriften in den Kapiteln ausblenden, wenn keine sichtbaren Karten folgen
+            document.querySelectorAll('main section h3.subcat-heading').forEach(subH3 => {
+                let next = subH3.nextElementSibling;
+                let hasVisible = false;
+                while (next && !next.classList.contains('subcat-heading')) {
+                    if (next.classList.contains('recipe-card') && next.style.display !== 'none') {
+                        hasVisible = true;
+                        break;
+                    }
+                    next = next.nextElementSibling;
+                }
+                subH3.style.display = hasVisible ? '' : 'none';
+            });
+
+            // Leere Kapitel-Sektionen ausblenden, falls kein Rezept darin zum Filter passt
+            document.querySelectorAll('main section').forEach(sec => {
+                const visibleCards = Array.from(sec.querySelectorAll('.recipe-card')).filter(c => c.style.display !== 'none');
+                sec.style.display = visibleCards.length > 0 ? '' : 'none';
+            });
+
+            // Logbuch-Leerhinweis anzeigen, falls 0 Treffer
+            const emptyState = document.getElementById('nemo-empty-state');
+            const emptyText = document.getElementById('nemo-empty-text');
+            if (emptyState && emptyText) {
+                if (visibleTotal === 0) {
+                    emptyText.textContent = 'Für diesen Filter wurden in der Kombüse der Nautilus keine Rezepte gefunden.';
+                    emptyState.style.display = 'block';
+                } else {
+                    emptyState.style.display = 'none';
+                }
+            }
+        }
+
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', function() {
-                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-
-                const filter = this.getAttribute('data-filter');
-
-                document.querySelectorAll('.recipe-card').forEach(card => {
-                    const title = card.querySelector('h3')?.innerText || '';
-                    const category = card.getAttribute('data-category') || '';
-                    const isVeg = category === 'veg' || title.includes('🌱');
-                    const isSpicy = title.includes('🌶️');
-
-                    const cats = category.split(/\s+/);
-                    let show = true;
-                    if (filter === 'veg') show = isVeg;
-                    else if (filter === 'gefluegel') show = cats.includes('gefluegel');
-                    else if (filter === 'rind') show = cats.includes('rind');
-                    else if (filter === 'schwein') show = cats.includes('schwein');
-                    else if (filter === 'riesenkalmar') show = cats.includes('riesenkalmar');
-                    else if (filter === 'pottwal') show = cats.includes('pottwal');
-                    else if (filter === 'tiefsee') show = cats.includes('tiefsee');
-                    else if (filter === 'weck') show = cats.includes('weck') || title.includes('🫙');
-                    else if (filter === 'lamm') show = cats.includes('lamm') || title.includes('🐑');
-                    else if (filter === 'kaese') show = cats.includes('kaese') || title.includes('🧀');
-                    else if (filter === 'spicy') show = isSpicy;
-                    else if (filter === 'mild') show = !isSpicy;
-
-                    card.style.display = show ? '' : 'none';
-                });
-
-                // Inhaltsverzeichnis-Einträge ebenfalls synchron mitfiltern
-                document.querySelectorAll('aside ul ul li').forEach(li => {
-                    const link = li.querySelector('a');
-                    if (!link) return;
-                    const href = link.getAttribute('href') || '';
-                    if (href.startsWith('#r-')) {
-                        const targetCard = document.querySelector(href);
-                        if (targetCard) {
-                            li.style.display = targetCard.style.display;
-                        }
-                    }
-                });
-
-                // Unterabschnitts-Überschriften im Inhaltsverzeichnis ausblenden, wenn danach keine sichtbaren Rezepte folgen
-                document.querySelectorAll('aside ul ul li.toc-subcat').forEach(subLi => {
-                    let next = subLi.nextElementSibling;
-                    let hasVisible = false;
-                    while (next && !next.classList.contains('toc-subcat')) {
-                        if (next.style.display !== 'none') {
-                            hasVisible = true;
-                            break;
-                        }
-                        next = next.nextElementSibling;
-                    }
-                    subLi.style.display = hasVisible ? '' : 'none';
-                });
-
-                // Unterabschnitts-Überschriften in den Kapiteln ausblenden, wenn keine sichtbaren Karten folgen
-                document.querySelectorAll('main section h3.subcat-heading').forEach(subH3 => {
-                    let next = subH3.nextElementSibling;
-                    let hasVisible = false;
-                    while (next && !next.classList.contains('subcat-heading')) {
-                        if (next.classList.contains('recipe-card') && next.style.display !== 'none') {
-                            hasVisible = true;
-                            break;
-                        }
-                        next = next.nextElementSibling;
-                    }
-                    subH3.style.display = hasVisible ? '' : 'none';
-                });
-
-                // Leere Kapitel-Sektionen ausblenden, falls kein Rezept darin zum Filter passt
-                document.querySelectorAll('main section').forEach(sec => {
-                    const visibleCards = Array.from(sec.querySelectorAll('.recipe-card')).filter(c => c.style.display !== 'none');
-                    sec.style.display = visibleCards.length > 0 ? '' : 'none';
-                });
+                const filter = this.getAttribute('data-filter') || 'all';
+                applyRecipeFilter(filter);
             });
         });
     </script>
