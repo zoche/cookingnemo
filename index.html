@@ -1764,7 +1764,7 @@
                 </section>
             </main>
         </div>
-        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.35</span></footer>
+        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.36</span></footer>
     </div>
     
     <!-- PWA Service Worker Start -->
@@ -2209,31 +2209,40 @@
             }
         });
 
-        // Rezept-Filterlogik (synchron für obere Leiste und Inhaltsverzeichnis, inkl. Wok, Indisch, Schnellkochtopf, Klassiker, Fermentation, Backen, Pasta, Italienisch)
-        function applyRecipeFilter(filter) {
+        // Rezept-Filterlogik mit Mehrfachauswahl (UND-Verknüpfung, synchron für obere Leiste und Inhaltsverzeichnis)
+        let activeFilters = new Set(['all']);
+
+        function matchesSingleFilter(card, filter) {
+            if (filter === 'all') return true;
+            const title = card.querySelector('h3')?.innerText || '';
+            const category = card.getAttribute('data-category') || '';
+            const cats = category.split(/\s+/).filter(Boolean);
+            const isVeg = cats.includes('veg') || title.includes('🌱');
+            const isSpicy = title.includes('🌶️');
+
+            if (filter === 'veg') return isVeg;
+            if (filter === 'spicy') return isSpicy;
+            if (filter === 'mild') return !isSpicy;
+            if (filter === 'weck') return cats.includes('weck') || title.includes('🫙');
+            if (filter === 'lamm') return cats.includes('lamm') || title.includes('🐑');
+            if (filter === 'kaese') return cats.includes('kaese') || title.includes('🧀');
+            return cats.includes(filter);
+        }
+
+        function applyRecipeFilters() {
+            const filtersArray = Array.from(activeFilters);
+
             document.querySelectorAll('.filter-btn').forEach(b => {
-                b.classList.toggle('active', b.getAttribute('data-filter') === filter);
+                const f = b.getAttribute('data-filter') || 'all';
+                const isActive = activeFilters.has(f);
+                b.classList.toggle('active', isActive);
+                b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
             });
 
             let visibleTotal = 0;
 
             document.querySelectorAll('.recipe-card').forEach(card => {
-                const title = card.querySelector('h3')?.innerText || '';
-                const category = card.getAttribute('data-category') || '';
-                const cats = category.split(/\s+/).filter(Boolean);
-                const isVeg = cats.includes('veg') || title.includes('🌱');
-                const isSpicy = title.includes('🌶️');
-
-                let show = true;
-                if (filter === 'all') show = true;
-                else if (filter === 'veg') show = isVeg;
-                else if (filter === 'spicy') show = isSpicy;
-                else if (filter === 'mild') show = !isSpicy;
-                else if (filter === 'weck') show = cats.includes('weck') || title.includes('🫙');
-                else if (filter === 'lamm') show = cats.includes('lamm') || title.includes('🐑');
-                else if (filter === 'kaese') show = cats.includes('kaese') || title.includes('🧀');
-                else show = cats.includes(filter);
-
+                const show = filtersArray.includes('all') || filtersArray.every(f => matchesSingleFilter(card, f));
                 card.style.display = show ? '' : 'none';
                 if (show) visibleTotal++;
             });
@@ -2299,7 +2308,7 @@
             const emptyText = document.getElementById('nemo-empty-text');
             if (emptyState && emptyText) {
                 if (visibleTotal === 0) {
-                    emptyText.textContent = 'Für diesen Filter wurden in der Kombüse der Nautilus keine Rezepte gefunden.';
+                    emptyText.textContent = 'Für diese Filterkombination wurden in der Kombüse der Nautilus keine Rezepte gefunden.';
                     emptyState.style.display = 'block';
                 } else {
                     emptyState.style.display = 'none';
@@ -2307,10 +2316,30 @@
             }
         }
 
+        function toggleRecipeFilter(filter) {
+            if (filter === 'all') {
+                activeFilters.clear();
+                activeFilters.add('all');
+            } else {
+                activeFilters.delete('all');
+                if (activeFilters.has(filter)) {
+                    activeFilters.delete(filter);
+                } else {
+                    if (filter === 'spicy') activeFilters.delete('mild');
+                    if (filter === 'mild') activeFilters.delete('spicy');
+                    activeFilters.add(filter);
+                }
+                if (activeFilters.size === 0) {
+                    activeFilters.add('all');
+                }
+            }
+            applyRecipeFilters();
+        }
+
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', function() {
                 const filter = this.getAttribute('data-filter') || 'all';
-                applyRecipeFilter(filter);
+                toggleRecipeFilter(filter);
             });
         });
     </script>
