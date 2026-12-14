@@ -510,7 +510,7 @@
                     <button type="button" class="filter-btn" data-filter="schwein">🐖 Schwein</button>
                     <button type="button" class="filter-btn" data-filter="spicy">🌶️ Scharf</button>
                     <button type="button" class="filter-btn" data-filter="mild">Nicht scharf</button>
-                <button type="button" class="filter-btn" data-filter="riesenkalmar">🦑 Riesenkalmar</button><button type="button" class="filter-btn" data-filter="pottwal">🐋 Pottwal</button><button type="button" class="filter-btn" data-filter="tiefsee">🌊 Tiefsee</button></div>
+                <button type="button" class="filter-btn" data-filter="riesenkalmar">🦑 Riesenkalmar</button><button type="button" class="filter-btn" data-filter="pottwal">🐋 Pottwal</button><button type="button" class="filter-btn" data-filter="tiefsee">🌊 Tiefsee</button><button type="button" class="filter-btn" data-filter="weck">🫙 WECK</button></div>
                 <ul>
                     <li><a href="#kapitel-1">1. Wok- &amp; Nudelgerichte</a>
                         <ul>
@@ -550,6 +550,12 @@
                             <li><a href="#r-8-4">8.4 Schwarzraucher-Mineral-Parfait</a></li>
                             <li class="toc-subcat" data-subcat="tiefsee">🎄 Tiefsee-Festtagstafel</li>
                             <li><a href="#r-weihnachten-tiefsee">🎄 Abyssaler Festtags-Braten vom Tiefsee-Kugel-Seeteufel</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#kapitel-9">9. WECK – Einkochen &amp; Vorrat 🫙</a>
+                        <ul>
+                            <li class="toc-subcat" data-subcat="weck">🫙 Lamm &amp; Einkochgläser</li>
+                            <li><a href="#r-9-1">9.1 Lammgulasch mit Bohnen (im WECK-Glas) 🫙</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -822,7 +828,7 @@
                 <section id="kapitel-2">
                     <h2>Kapitel 2: Gerichte aus dem 10-Liter-Schnellkochtopf</h2>
                     
-                    <h3 class="subcat-heading" data-subcat="veg">🌱 Vegetarisch</h3><div class="recipe-card" id="r-2-4" data-category="veg">
+                    <h3 class="subcat-heading" data-subcat="veg">🌱 Vegetarisch</h3><div class="recipe-card" id="r-2-4" data-category="veg weck">
                         <h3>2.4 Arrabbiata-Konzentrat (8-Schritte Maillard-Workflow) 🌶️</h3>
                         <div class="recipe-meta">Ansatz: <input type="number" class="portion-input" data-base-portions="1" value="1" step="0.5"> (8-kg-Batch)</div>
                         <img src="arrabbiata.jpg" alt="Arrabbiata" class="recipe-photo" onerror="this.style.display='none'">
@@ -913,7 +919,7 @@
                <section id="kapitel-3">
                     <h2>Kapitel 3: Klassiker und Grundrezepte</h2>
                     
-                   <div class="recipe-card" id="r-3-1" data-category="veg">
+                   <div class="recipe-card" id="r-3-1" data-category="veg weck">
                         <h3>3.1 Original Ligurisches Pesto (Consorzio Genovese)</h3>
                         <div class="recipe-meta">Ansatz: <input type="number" class="portion-input" data-base-portions="1" value="1" step="0.5">x (24 WECK-Gläser à 160 ml · Kalt-Mazeration &amp; Vakuum-Versiegelung · Hinweis: ca. doppelte Mengen Käse und Pinienkerne gegenüber klassischem Ligurischem Pesto)</div>
                         <table class="modernist">
@@ -1616,9 +1622,59 @@
                         <p class="recipe-source"><strong>Quelle:</strong> Bordbuch der <em>Nautilus</em>, Kombüsen-Archiv Kapitän Nemo (verfasst nach den Aufzeichnungen von Pierre Aronnax, 1870).</p>
                     </div>
                 </section>
+
+                <section id="kapitel-9">
+                    <h2>Kapitel 9: WECK – Einkochen &amp; Vorrat 🫙</h2>
+                    <h3 class="subcat-heading" data-subcat="weck">🫙 Lamm &amp; Einkochgläser</h3>
+                    <div class="recipe-card" id="r-9-1" data-category="weck">
+                        <h3>9.1 Lammgulasch mit Bohnen (im WECK-Glas) 🫙</h3>
+                        <div class="recipe-meta">Ergibt: <input type="number" class="portion-input" data-base-portions="3.5" value="3.5" step="0.5"> WECK-Gläser (Sturzform à 580 ml) | Zubereitungszeit: 2 Std. | Einkochzeit: 120 Min. bei 100 °C</div>
+                        <img src="lammgulasch-bohnen-weck.jpg" alt="Lammgulasch mit Bohnen im WECK-Glas" class="recipe-photo" onerror="this.style.display='none'">
+                        <table class="modernist">
+                            <thead><tr><th>ZUTATEN</th><th>AKTION</th></tr></thead>
+                            <tbody>
+                                <tr class="subhead-row"><td colspan="2" style="background: rgba(0,0,0,0.2); padding: 5px 8px;"><strong>Mise en Place &amp; Gemüse blanchieren (Basis = 100 % Lammschulter):</strong></td></tr>
+                                <tr class="step-row">
+                                    <td class="col-ingredients">
+                                        <div class="ing-item ing-item-first"><span class="ing-label"><strong>Lammfleisch aus der Schulter</strong> (in 2,5 cm große Stücke geschnitten)</span><span class="ing-meta"><span class="ing-qty"><input type="number" class="base-input" data-base-percent="100" data-original-val="1000" value="1000"> g</span> <span class="ing-pct">100 %</span></span></div>
+                                        <div class="ing-item"><span class="ing-label"><strong>Salz &amp; Pfeffer aus der Mühle</strong></span><span class="ing-meta"><span class="ing-qty">n.B.</span> <span class="ing-pct">–</span></span></div>
+                                        <div class="ing-item"><span class="ing-label"><strong>Knoblauchzehen</strong> (3 Stk., gepellt &amp; fein gewürfelt)</span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="1.5">15 g</span></span> <span class="ing-pct">1,5 %</span></span></div>
+                                        <div class="ing-item"><span class="ing-label"><strong>Zwiebeln</strong> (gepellt, halbiert &amp; in dünne Streifen geschnitten)</span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="20.0">200 g</span></span> <span class="ing-pct">20,0 %</span></span></div>
+                                        <div class="ing-item"><span class="ing-label"><strong>Möhren</strong> (geschält, in 0,5 cm kleine Würfel geschnitten)</span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="10.0">100 g</span></span> <span class="ing-pct">10,0 %</span></span></div>
+                                        <div class="ing-item"><span class="ing-label"><strong>Lauch</strong> (geputzt, längs halbiert, gewaschen &amp; quer in Streifen geschnitten)</span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="8.0">80 g</span></span> <span class="ing-pct">8,0 %</span></span></div>
+                                        <div class="ing-item"><span class="ing-label"><strong>Buschbohnen</strong> (gewaschen, Enden abgeschnitten, in ca. 3 cm Stücke geschnitten)</span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="15.0">150 g</span></span> <span class="ing-pct">15,0 %</span></span></div>
+                                    </td>
+                                    <td class="col-action">① <strong>Fleisch &amp; Gemüse vorbereiten:</strong> Lammfleisch in 2,5 cm große Stücke schneiden und mit Salz und Pfeffer würzen. Knoblauch fein würfeln, Zwiebeln in dünne Streifen schneiden, Möhren in 0,5 cm Würfel und Lauch quer in Streifen schneiden. Buschbohnen in kochendem Salzwasser <strong>5 Minuten</strong> blanchieren, abgießen, kalt abschrecken und abtropfen lassen.</td>
+                                </tr>
+                                <tr class="subhead-row"><td colspan="2" style="background: rgba(0,0,0,0.2); padding: 5px 8px;"><strong>Anbraten &amp; Schmoren:</strong></td></tr>
+                                <tr class="step-row">
+                                    <td class="col-ingredients">
+                                        <div class="ing-item ing-item-first"><span class="ing-label"><strong>Olivenöl</strong> (4 EL zum Anbraten)</span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="5.6">56 g</span></span> <span class="ing-pct">5,6 %</span></span></div>
+                                        <div class="ing-item"><span class="ing-label"><strong>Tomatenmark</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="2.5">25 g</span></span> <span class="ing-pct">2,5 %</span></span></div>
+                                        <div class="ing-item"><span class="ing-label"><strong>Trockener Rotwein</strong> (150 ml)</span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="15.0">150 g</span></span> <span class="ing-pct">15,0 %</span></span></div>
+                                        <div class="ing-item"><span class="ing-label"><strong>Lammfond</strong> (500 ml)</span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="50.0">500 g</span></span> <span class="ing-pct">50,0 %</span></span></div>
+                                        <div class="ing-item"><span class="ing-label"><strong>Rosmarin</strong> (1 Zweig)</span><span class="ing-meta"><span class="ing-qty">1 Stk.</span> <span class="ing-pct">–</span></span></div>
+                                    </td>
+                                    <td class="col-action">② <strong>Scharf anbraten &amp; 60 Min. schmoren:</strong> Olivenöl in einem Bräter erhitzen und das Lammfleisch rundherum scharf anbraten. Knoblauch und Zwiebeln zugeben und kurz mitbraten; Tomatenmark mitanrösten und unterrühren. Rotwein und Lammfond angießen, mit Salz und Pfeffer würzen, Rosmarinzweig einlegen und unter gelegentlichem Umrühren <strong>60 Minuten</strong> zugedeckt schmoren. In den letzten <strong>5 Minuten</strong> das vorbereitete Gemüse (Möhren, Lauch, blanchierte Buschbohnen) untermischen und bei Bedarf noch etwas Fond zufügen.</td>
+                                </tr>
+                                <tr class="subhead-row"><td colspan="2" style="background: rgba(0,0,0,0.2); padding: 5px 8px;"><strong>Abfüllen, Einkochen im WECK-Glas &amp; Servieren:</strong></td></tr>
+                                <tr class="step-row">
+                                    <td class="col-ingredients">
+                                        <div class="ing-item ing-item-first"><span class="ing-label"><strong>WECK-Gläser Sturzform à 580 ml</strong> (inkl. Einkochringe, Glasdeckel &amp; Einweck-Klammern)</span><span class="ing-meta"><span class="ing-qty">3–4 Stk.</span> <span class="ing-pct">–</span></span></div>
+                                        <div class="ing-item"><span class="ing-label"><strong>Einkochtemperatur &amp; -zeit</strong></span><span class="ing-meta"><span class="ing-qty">100 °C · 120 Min.</span> <span class="ing-pct">–</span></span></div>
+                                        <div class="ing-item"><span class="ing-label"><strong>Speisestärke &amp; Sahne</strong> (optional zum Abbinden beim späteren Servieren)</span><span class="ing-meta"><span class="ing-qty">n.B.</span> <span class="ing-pct">–</span></span></div>
+                                    </td>
+                                    <td class="col-action">③ <strong>Einkochen (120 Min. bei 100 °C):</strong> Das Lammgulasch in die vorbereiteten WECK-Gläser bis <strong>2 cm unter den Glasrand</strong> füllen. Mit Einkochring, Glasdeckel und Einweck-Klammern verschließen und im <strong>100 °C heißen Wasserbad 120 Minuten</strong> einkochen. Aus dem Wasserbad heben, vollständig erkalten lassen und die Klammern wieder entfernen. <em>(Zum Servieren Glasinhalt im Topf erhitzen, nach Belieben mit angerührter Speisestärke leicht binden und mit etwas Sahne verfeinern; dazu passen kleine gebratene neue Kartoffeln.)</em></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:10px;">* (% des Gesamtgewichts der Hauptzutat: Lammfleisch aus der Schulter = 1.000 g · Richtwerte für Stück-/Volumenangaben: 3 Knoblauchzehen ≈ 15 g, 4 EL Olivenöl ≈ 56 g, 150 ml Rotwein ≈ 150 g, 500 ml Lammfond ≈ 500 g · Nährwert pro Glas bei 4 Gläsern ca.: 53 g Eiweiß, 33 g Fett, 14 g Kohlenhydrate, 592 kcal [2.467 kJ]; 1,2 BE.)</p>
+                        <p class="recipe-source"><strong>Quelle:</strong> <em>WECK LandJournal</em> 2/2022, S. 39 („Lieber Lamm als lammfromm – Lammgulasch mit Bohnen“).</p>
+                    </div>
+                </section>
             </main>
         </div>
-        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.17</span></footer>
+        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.18</span></footer>
     </div>
     
     <!-- PWA Service Worker Start -->
@@ -2086,6 +2142,7 @@
                     else if (filter === 'riesenkalmar') show = cats.includes('riesenkalmar');
                     else if (filter === 'pottwal') show = cats.includes('pottwal');
                     else if (filter === 'tiefsee') show = cats.includes('tiefsee');
+                    else if (filter === 'weck') show = cats.includes('weck') || title.includes('🫙');
                     else if (filter === 'spicy') show = isSpicy;
                     else if (filter === 'mild') show = !isSpicy;
 
