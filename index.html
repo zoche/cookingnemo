@@ -1705,7 +1705,7 @@
                 </section>
             </main>
         </div>
-        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.24</span></footer>
+        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.25</span></footer>
     </div>
     
     <!-- PWA Service Worker Start -->
@@ -2408,16 +2408,6 @@
                 const bar = document.createElement('div');
                 bar.className = 'recipe-share-bar';
 
-                const linkBtn = document.createElement('button');
-                linkBtn.type = 'button';
-                linkBtn.className = 'share-btn';
-                linkBtn.innerHTML = '🔗 Link kopieren';
-
-                const textBtn = document.createElement('button');
-                textBtn.type = 'button';
-                textBtn.className = 'share-btn';
-                textBtn.innerHTML = '📋 Rezept kopieren';
-
                 const shareBtn = document.createElement('button');
                 shareBtn.type = 'button';
                 shareBtn.className = 'share-btn';
@@ -2427,22 +2417,6 @@
                 statusEl.className = 'share-status';
                 statusEl.setAttribute('role', 'status');
                 statusEl.setAttribute('aria-live', 'polite');
-
-                linkBtn.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    const url = getRecipeUrl(card);
-                    copyToClipboardFallback(url).then(function(ok) {
-                        showStatus(statusEl, ok ? 'Rezept-Link kopiert' : 'Link konnte nicht kopiert werden');
-                    });
-                });
-
-                textBtn.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    const text = extractRecipePlainText(card);
-                    copyToClipboardFallback(text).then(function(ok) {
-                        showStatus(statusEl, ok ? 'Rezept inkl. Mengen kopiert' : 'Text konnte nicht kopiert werden');
-                    });
-                });
 
                 shareBtn.addEventListener('click', function(e) {
                     e.stopPropagation();
@@ -2479,8 +2453,6 @@
                     e.stopPropagation();
                 });
 
-                bar.appendChild(linkBtn);
-                bar.appendChild(textBtn);
                 bar.appendChild(shareBtn);
                 bar.appendChild(tocBtn);
                 bar.appendChild(statusEl);
