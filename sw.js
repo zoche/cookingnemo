@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nemo-cooking-v14.47';
+const CACHE_NAME = 'nemo-cooking-v14.48';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
