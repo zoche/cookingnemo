@@ -1764,7 +1764,7 @@
                 </section>
             </main>
         </div>
-        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.37</span></footer>
+        <footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.40</span></footer>
     </div>
     
     <!-- PWA Service Worker Start -->
@@ -1782,9 +1782,7 @@
         // Startet zu Beginn zufällig einen Track und bietet Pause, Vor, Zurück und Shuffle Play.
         const MIXTAPE_DIR_URL = "https://zoche.de/mixtapes/";
         const MIXTAPE_MANIFEST_URL = "https://zoche.de/mixtapes/mixtapes.json";
-        const FALLBACK_MIXTAPES = [
-            "https://zoche.de/soundtrack.mp3"
-        ];
+        const FALLBACK_MIXTAPES = [];
         const AUDIO_EXTS = [".mp3", ".m4a", ".ogg", ".wav", ".aac", ".flac", ".opus"];
 
         let MIXTAPES = [...FALLBACK_MIXTAPES];
@@ -1796,6 +1794,8 @@
         let musicStarted = false;
         let userPaused = false;
         let activeLoadPromise = null;
+        let mixtapeListLoaded = false;
+        let pendingAutoStart = false;
 
         const bgMusic = document.getElementById('bg-music');
         const playerDock = document.getElementById('mixtape-player-dock');
@@ -1867,6 +1867,9 @@
                 if (!sameAsBefore) {
                     shuffleQueue = [];
                 }
+            } else {
+                MIXTAPES = [];
+                shuffleQueue = [];
             }
         }
 
@@ -1951,9 +1954,21 @@
             return found;
         }
 
+        const MIXTAPE_FETCH_TIMEOUT_MS = 4000;
+
+        async function fetchWithTimeout(url, options = {}, timeoutMs = MIXTAPE_FETCH_TIMEOUT_MS) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                return await fetch(url, { ...options, signal: controller.signal });
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
         async function fetchFromDirectoryListing() {
             const bustDirUrl = MIXTAPE_DIR_URL + (MIXTAPE_DIR_URL.includes("?") ? "&" : "?") + "v=" + Date.now();
-            const resp = await fetch(bustDirUrl, { cache: "no-store" });
+            const resp = await fetchWithTimeout(bustDirUrl, { cache: "no-store" });
             if (!resp.ok) throw new Error("HTTP " + resp.status);
             const html = await resp.text();
             return extractAudioUrlsFromListingHtml(html);
@@ -1961,7 +1976,7 @@
 
         async function fetchFromManifestJson() {
             const bustJsonUrl = MIXTAPE_MANIFEST_URL + (MIXTAPE_MANIFEST_URL.includes("?") ? "&" : "?") + "v=" + Date.now();
-            const resp = await fetch(bustJsonUrl, { cache: "no-store" });
+            const resp = await fetchWithTimeout(bustJsonUrl, { cache: "no-store" });
             if (!resp.ok) throw new Error("HTTP " + resp.status);
             const data = await resp.json();
             if (!Array.isArray(data)) return [];
@@ -1975,6 +1990,12 @@
                     const dirFiles = await fetchFromDirectoryListing();
                     if (dirFiles.length > 0) {
                         setMixtapePool(dirFiles);
+                        mixtapeListLoaded = true;
+                        if (pendingAutoStart && !userPaused && !musicStarted) {
+                            pendingAutoStart = false;
+                            const initialTrack = currentTrackUrl || pickRandomInitialTrack();
+                            if (initialTrack) playTrack(initialTrack, true);
+                        }
                         return MIXTAPES;
                     }
                 } catch (e) {}
@@ -1983,10 +2004,24 @@
                     const manifestFiles = await fetchFromManifestJson();
                     if (manifestFiles.length > 0) {
                         setMixtapePool(manifestFiles);
+                        mixtapeListLoaded = true;
+                        if (pendingAutoStart && !userPaused && !musicStarted) {
+                            pendingAutoStart = false;
+                            const initialTrack = currentTrackUrl || pickRandomInitialTrack();
+                            if (initialTrack) playTrack(initialTrack, true);
+                        }
                         return MIXTAPES;
                     }
                 } catch (e) {}
 
+                mixtapeListLoaded = true;
+                if (pendingAutoStart) {
+                    pendingAutoStart = false;
+                    syncPlayerUI(null, true);
+                    if (nowPlayingBadge) {
+                        nowPlayingBadge.textContent = "⚠️ Keine Mixtapes erreichbar";
+                    }
+                }
                 return MIXTAPES;
             })().finally(() => {
                 activeLoadPromise = null;
@@ -2032,7 +2067,15 @@
 
         function startRandomInitialPlayback() {
             if (userPaused) {
+                pendingAutoStart = false;
                 syncPlayerUI(currentTrackUrl, true);
+                loadMixtapesInBackground();
+                return;
+            }
+            if (!mixtapeListLoaded) {
+                pendingAutoStart = true;
+                if (playerDock) playerDock.style.display = "inline-flex";
+                if (nowPlayingBadge) nowPlayingBadge.textContent = "⏳ Lade Mixtapes…";
                 loadMixtapesInBackground();
                 return;
             }
@@ -2080,6 +2123,13 @@
         function toggleMusic() {
             if (bgMusic.paused || userPaused) {
                 userPaused = false;
+                if (!mixtapeListLoaded && !currentTrackUrl) {
+                    pendingAutoStart = true;
+                    if (playerDock) playerDock.style.display = "inline-flex";
+                    if (nowPlayingBadge) nowPlayingBadge.textContent = "⏳ Lade Mixtapes…";
+                    loadMixtapesInBackground();
+                    return;
+                }
                 if (currentTrackUrl && bgMusic.src) {
                     syncPlayerUI(currentTrackUrl, false);
                     const p = bgMusic.play();
@@ -2100,6 +2150,7 @@
                 loadMixtapesInBackground();
             } else {
                 userPaused = true;
+                pendingAutoStart = false;
                 bgMusic.pause();
                 syncPlayerUI(currentTrackUrl, true);
             }
