@@ -519,6 +519,7 @@
                 <h3>Inhaltsverzeichnis</h3>
                 <div class="filter-bar toc-filter-bar" id="recipe-filter-bar">
                     <button type="button" class="filter-btn active" data-filter="all">Alle Rezepte</button>
+                    <button type="button" class="filter-btn" data-filter="random" title="Zufälliges Rezept auswählen">🎲 Zufall</button>
                     <button type="button" class="filter-btn" data-filter="spicy">🌶️ Scharf</button>
                     <button type="button" class="filter-btn" data-filter="mild">Nicht scharf</button>
                     <button type="button" class="filter-btn" data-filter="veg">🌱 Vegetarisch</button>
@@ -661,6 +662,7 @@
             <main>
                 <div class="filter-bar top-filter-bar" id="main-recipe-filter-bar" aria-label="Rezepte nach Kategorie filtern">
                     <button type="button" class="filter-btn active" data-filter="all">Alle Rezepte</button>
+                    <button type="button" class="filter-btn" data-filter="random" title="Zufälliges Rezept auswählen">🎲 Zufall</button>
                     <button type="button" class="filter-btn" data-filter="spicy">🌶️ Scharf</button>
                     <button type="button" class="filter-btn" data-filter="mild">Nicht scharf</button>
                     <button type="button" class="filter-btn" data-filter="veg">🌱 Vegetarisch</button>
@@ -3498,6 +3500,50 @@
             }
         })();
     </script>
+
+
+<script>
+(function() {
+    function pickRandomRecipe(clickedBtn) {
+        var cards = Array.prototype.slice.call(document.querySelectorAll('.recipe-card'));
+        if (!cards.length) return;
+        var chosen = cards[Math.floor(Math.random() * cards.length)];
+
+        // Expand chosen card if collapsed
+        chosen.classList.remove('collapsed');
+
+        // Clear active state on random buttons briefly or keep visual feedback
+        var allRandBtns = document.querySelectorAll('.filter-btn[data-filter="random"]');
+        allRandBtns.forEach(function(b) { b.classList.remove('active'); });
+        if (clickedBtn) clickedBtn.classList.add('active');
+
+        // Hide empty state if shown
+        var emptyState = document.getElementById('nemo-empty-state');
+        if (emptyState) emptyState.style.display = 'none';
+
+        // Scroll smoothly to chosen recipe
+        var rect = chosen.getBoundingClientRect();
+        var targetTop = window.pageYOffset + rect.top - 24;
+        window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+
+        // Highlight briefly
+        chosen.style.outline = '2px solid var(--accent-gold)';
+        chosen.style.boxShadow = '0 0 22px rgba(212, 175, 55, 0.45)';
+        setTimeout(function() {
+            chosen.style.outline = '';
+            chosen.style.boxShadow = '';
+        }, 1800);
+    }
+
+    document.addEventListener('click', function(e) {
+        var btn = e.target.closest('.filter-btn[data-filter="random"]');
+        if (!btn) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        pickRandomRecipe(btn);
+    }, true);
+})();
+</script>
 
 </body>
 </html>
