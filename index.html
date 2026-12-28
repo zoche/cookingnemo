@@ -288,6 +288,28 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.3);
         }
 
+        .recipe-search-wrap {
+            margin-bottom: 0.75rem;
+        }
+        .recipe-search-input {
+            width: 100%;
+            padding: 0.45rem 0.75rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: rgba(5, 11, 20, 0.7);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .recipe-search-input::placeholder {
+            color: var(--text-muted);
+        }
+        .recipe-search-input:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.22);
+        }
         /* Filter Bar */
         .filter-bar {
             display: flex;
@@ -517,6 +539,9 @@
         <div class="container">
             <aside id="inhaltsverzeichnis">
                 <h3>Inhaltsverzeichnis</h3>
+                <div class="recipe-search-wrap">
+                    <input type="search" id="recipe-search-input" class="recipe-search-input" placeholder="Rezepte oder Zutaten suchen..." aria-label="Rezepte oder Zutaten suchen">
+                </div>
                 <div class="filter-bar toc-filter-bar" id="recipe-filter-bar">
                     <button type="button" class="filter-btn active" data-filter="all">Alle Rezepte</button>
                     <button type="button" class="filter-btn" data-filter="random" title="Zufälliges Rezept auswählen">🎲 Zufall</button>
@@ -633,13 +658,14 @@
 <li><a href="#r-1-5">8.6 Chicken with Basil, Chiles, and Fish Sauce 🐓 🌶️</a></li>
 <li><a href="#r-1-6">8.7 Gong Bao Chicken mit Erdnüssen (Gongbao Jiding) 🐓 🌶️ 🥜</a></li>
 <li><a href="#r-1-7">8.8 Chicken in a Delicate Vinegar Sauce (Culiu Ji) 🐓 🌶️</a></li>
+<li class="toc-subcat">🐖 Schwein</li>
+<li><a href="#r-1-10b">8.9 Mapo Tofu (Chen Kenichi · Iron Chef Style) 🐖 🌶️</a></li>
 <li class="toc-subcat">🐂 Rind</li>
-<li><a href="#r-1-8">8.9 Pad Krapao Neua 🐂 🌶️</a></li>
-<li><a href="#r-1-9">8.10 Dan Dan Nudeln (Sichuan-Style) 🐂 🌶️</a></li>
-<li><a href="#r-1-10">8.11 Mapo Tofu 🐂 🌶️</a></li>
-<li><a href="#r-1-10b">8.11b Mapo Tofu (Chen Kenichi · Iron Chef Style) 🐖 🌶️</a></li>
-<li><a href="#r-1-11">8.12 Sichuan-Style Grüne Bohnen (Gan Bian Si Ji Dou) 🐂 🌶️</a></li>
-<li><a href="#r-1-12">8.13 Sweet &amp; Sour Beef Wok 🐂 🍍</a></li>
+<li><a href="#r-1-8">8.10 Pad Krapao Neua 🐂 🌶️</a></li>
+<li><a href="#r-1-9">8.11 Dan Dan Nudeln (Sichuan-Style) 🐂 🌶️</a></li>
+<li><a href="#r-1-10">8.12 Mapo Tofu 🐂 🌶️</a></li>
+<li><a href="#r-1-11">8.13 Sichuan-Style Grüne Bohnen (Gan Bian Si Ji Dou) 🐂 🌶️</a></li>
+<li><a href="#r-1-12">8.14 Sweet &amp; Sour Beef Wok 🐂 🍍</a></li>
 </ul></li>
 <li><a href="#kapitel-tiefsee">9. Tiefsee-Kombüse</a><ul>
 <li class="toc-subcat"><img src="nautilus-emoji.png" alt="Nautilus" class="nautilus-emoji"> Tiefsee</li>
@@ -2046,78 +2072,9 @@
 
                 
 
-<h3 class="subcat-heading" data-subcat="rind">🐂 Rind</h3>
-<div class="recipe-card" id="r-1-8" data-category="rind wok">
-                        <h3>8.9 Pad Krapao Neua 🐂 🌶️</h3>
-                        <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2.5" value="2.5" step="0.5"> | Aktive Zeit: ca. 10 Min.</div>
-                        <img src="pad-krapao.jpg" alt="Pad Krapao" class="recipe-photo" onerror="this.style.display='none'">
-                        <table class="modernist">
-<thead><tr><th>ZUTATEN</th><th>AKTION</th></tr></thead>
-<tbody>
-<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Mushroom Sauce</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="8.3">33 g</span></span> <span class="ing-pct">8,3 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Soja hell</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="5.5">22 g</span></span> <span class="ing-pct">5,5 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Soja dunkel</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="1.5">6 g</span></span> <span class="ing-pct">1,5 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Zucker</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="1.0">4 g</span></span> <span class="ing-pct">1,0 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Wasser</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="7.5">30 g</span></span> <span class="ing-pct">7,5 %</span></span></div></td><td class="col-action">① In kleiner Schüssel glatt rühren.</td></tr>
-<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Knoblauchzehen</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.8">15 g</span></span> <span class="ing-pct">3,8 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Thai-Chilis</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="2.0">8 g</span></span> <span class="ing-pct">2,0 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Pflanzenöl</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.5">14 g</span></span> <span class="ing-pct">3,5 %</span></span></div></td><td class="col-action">② Knoblauch und Chilis zerstoßen. Wok erhitzen, Paste 20 Sek. anrösten.</td></tr>
-<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Rinderhackfleisch</strong></span><span class="ing-meta"><span class="ing-qty"><input type="number" class="base-input" data-base-percent="100" data-original-val="400" value="400"> g</span> <span class="ing-pct">100 %</span></span></div></td><td class="col-action">③ Zugeben, flach verteilen, anbräunen, dann krümelig braten.</td></tr>
-<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Würzsauce</strong></span><span class="ing-meta"><span class="ing-qty">v. o.</span> <span class="ing-pct">-</span></span></div></td><td class="col-action">④ Über das Fleisch geben, 1 Min. einkochen lassen.</td></tr>
-<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Thai-Basilikum</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="5.0">20 g</span></span> <span class="ing-pct">5,0 %</span></span></div></td><td class="col-action">⑤ Hitze aus. Basilikum 10 Sek. unterheben. Servieren.</td></tr>
-</tbody>
-</table>
-                        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:10px;">* (% des Gesamtgewichts: Hackfleisch)</p>
-                                            <p class="recipe-source"><strong>Quelle:</strong> López-Alt, J. Kenji, <em>The Wok: Recipes and Techniques</em>, W. W. Norton &amp; Company, 2022.</p>
-                    </div>
-
-                    
-
-                
-
-<div class="recipe-card" id="r-1-9" data-category="rind wok">
-                        <h3>8.10 Dan Dan Nudeln (Sichuan-Style) 🐂 🌶️</h3>
-                        <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2.5" value="2.5" step="0.5"></div>
-                        <img src="dan-dan-nudeln.jpg" alt="Dan Dan Nudeln" class="recipe-photo" onerror="this.style.display='none'">
-                        <table class="modernist">
-<thead><tr><th>ZUTATEN</th><th>AKTION</th></tr></thead>
-<tbody>
-<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Rinderhackfleisch</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="62.5">250 g</span></span> <span class="ing-pct">62,5 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Pflanzenöl</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.5">14 g</span></span> <span class="ing-pct">3,5 %</span></span></div></td><td class="col-action">① Im heißen Wok krümelig und kräftig braun anbraten.</td></tr>
-<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Knoblauch &amp; Ingwer</strong> (gehackt)</span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="2.5">10 g</span></span> <span class="ing-pct">2,5 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Ya Cai</strong> (Senfgemüse)</span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="12.5">50 g</span></span> <span class="ing-pct">12,5 %</span></span></div></td><td class="col-action">② Zugeben und 1 Minute mitbraten.</td></tr>
-<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Shaoxing-Reiswein</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.8">15 g</span></span> <span class="ing-pct">3,8 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Süße Bohnenpaste</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.8">15 g</span></span> <span class="ing-pct">3,8 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Soja dunkel</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="1.3">5 g</span></span> <span class="ing-pct">1,3 %</span></span></div></td><td class="col-action">③ Mit Reiswein ablöschen, Pasten einrühren. Fleisch (Saozi) beiseitestellen.</td></tr>
-<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Sesampaste</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="7.5">30 g</span></span> <span class="ing-pct">7,5 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Soja hell</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="11.3">45 g</span></span> <span class="ing-pct">11,3 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Reisessig</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.8">15 g</span></span> <span class="ing-pct">3,8 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Chili-Öl</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="15.0">60 g</span></span> <span class="ing-pct">15,0 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Sichuan-Pfeffer</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="0.8">3 g</span></span> <span class="ing-pct">0,8 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Zucker</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="1.0">4 g</span></span> <span class="ing-pct">1,0 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Knoblauch</strong> (gerieben)</span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="1.0">4 g</span></span> <span class="ing-pct">1,0 %</span></span></div></td><td class="col-action">④ In einer Schüssel zur Würzbasis verrühren.</td></tr>
-<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Nudelkochwasser</strong> (heiß)</span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="15.0">60 g</span></span> <span class="ing-pct">15,0 %</span></span></div></td><td class="col-action">⑤ Zur Basis geben, emulgieren und auf Schüsseln verteilen.</td></tr>
-<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Frische Weizennudeln</strong></span><span class="ing-meta"><span class="ing-qty"><input type="number" class="base-input" data-base-percent="100" data-original-val="400" value="400"> g</span> <span class="ing-pct">100 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Pak Choi</strong> (halbiert)</span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="25.0">100 g</span></span> <span class="ing-pct">25,0 %</span></span></div></td><td class="col-action">⑥ Nudeln garen, Pak Choi in der letzten Minute mitkochen. Abgießen.</td></tr>
-<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Frühlingszwiebeln</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.8">15 g</span></span> <span class="ing-pct">3,8 %</span></span></div></td><td class="col-action">⑦ Nudeln auf Sauce geben, mit Fleisch (③) und Zwiebeln toppen.</td></tr>
-</tbody>
-</table>
-                        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:10px;">* (% des Gesamtgewichts: Nudeln)</p>
-                                            <p class="recipe-source"><strong>Quelle:</strong> Dunlop, Fuchsia, <em>The Food of Sichuan</em>, Bloomsbury Publishing, 2019.</p>
-                    </div>
-
-                    
-
-                
-
-<div class="recipe-card" id="r-1-10" data-category="rind wok">
-                        <h3>8.11 Mapo Tofu 🐂 🌶️</h3>
-                        <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2.5" value="2.5" step="0.5"></div>
-                        <img src="mapo-tofu.jpg" alt="Mapo Tofu" class="recipe-photo" onerror="this.style.display='none'">
-                        <table class="modernist">
-<thead><tr><th>ZUTATEN</th><th>AKTION</th></tr></thead>
-<tbody>
-<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Rinderhackfleisch</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="50.0">200 g</span></span> <span class="ing-pct">50,0 %</span></span></div></td><td class="col-action">① Im heißen Wok kräftig krümelig anbraten.</td></tr>
-<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Doubanjiang</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="7.5">30 g</span></span> <span class="ing-pct">7,5 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Douchi</strong> (schwarze Bohnen)</span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.8">15 g</span></span> <span class="ing-pct">3,8 %</span></span></div></td><td class="col-action">② Zugeben und rühren, bis sich das Öl tiefrot färbt.</td></tr>
-<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Knoblauch &amp; Ingwer</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.8">15 g</span></span> <span class="ing-pct">3,8 %</span></span></div></td><td class="col-action">③ Zugeben und 30 Sekunden mitdünsten.</td></tr>
-<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Hühnerbrühe</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="50.0">200 g</span></span> <span class="ing-pct">50,0 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Soja hell</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.8">15 g</span></span> <span class="ing-pct">3,8 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Zucker</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="1.0">4 g</span></span> <span class="ing-pct">1,0 %</span></span></div></td><td class="col-action">④ Ablöschen und einrühren.</td></tr>
-<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Tofu</strong> (gewürfelt, vorab gewässert)</span><span class="ing-meta"><span class="ing-qty"><input type="number" class="base-input" data-base-percent="100" data-original-val="400" value="400"> g</span> <span class="ing-pct">100 %</span></span></div></td><td class="col-action">⑤ Hineingleiten lassen. 3-4 Min. sanft köcheln (nicht rühren!).</td></tr>
-<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Speisestärke</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.8">15 g</span></span> <span class="ing-pct">3,8 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Wasser</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="11.3">45 g</span></span> <span class="ing-pct">11,3 %</span></span></div></td><td class="col-action">⑥ Glatt rühren, schrittweise zugeben bis Sauce sämig bindet.</td></tr>
-<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Sichuan-Pfeffer</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="1.0">4 g</span></span> <span class="ing-pct">1,0 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Frühlingszwiebeln</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.8">15 g</span></span> <span class="ing-pct">3,8 %</span></span></div></td><td class="col-action">⑦ Anrichten, bestreuen und sofort servieren.</td></tr>
-</tbody>
-</table>
-                                            <p class="recipe-source"><strong>Quelle:</strong> Dunlop, Fuchsia, <em>The Food of Sichuan</em>, Bloomsbury Publishing, 2019.</p>
-                    </div>
-
-                    
-
-                
-
+<h3 class="subcat-heading" data-subcat="schwein">🐖 Schwein</h3>
 <div class="recipe-card" id="r-1-10b" data-category="schwein wok">
-    <h3>8.11b Mapo Tofu (Chen Kenichi · Iron Chef Style) 🐖 🌶️</h3>
+    <h3>8.9 Mapo Tofu (Chen Kenichi · Iron Chef Style) 🐖 🌶️</h3>
     <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2" value="2" step="0.5"> | Video: <a href="https://youtu.be/1adosX3moP8?is=2OyY0MTaeoFrDpnd" target="_blank" rel="noopener noreferrer" style="color:var(--accent-gold); text-decoration:none;">https://youtu.be/1adosX3moP8?is=2OyY0MTaeoFrDpnd</a></div>
     <table class="modernist">
         <thead><tr><th>ZUTATEN</th><th>AKTION</th></tr></thead>
@@ -2165,8 +2122,79 @@
     <p class="recipe-source"><strong>Quelle:</strong> Japanese Top Chefs / Chen Kenichi (Akasaka Sichuan Restaurant), <em>[ENG SUB] How to Make the Ultimate Mapo Tofu</em> · Video: <a href="https://youtu.be/1adosX3moP8?is=2OyY0MTaeoFrDpnd" target="_blank" rel="noopener noreferrer" style="color:var(--accent-gold); text-decoration:none;">https://youtu.be/1adosX3moP8?is=2OyY0MTaeoFrDpnd</a>.</p>
 </div>
 
+
+<h3 class="subcat-heading" data-subcat="rind">🐂 Rind</h3>
+<div class="recipe-card" id="r-1-8" data-category="rind wok">
+                        <h3>8.10 Pad Krapao Neua 🐂 🌶️</h3>
+                        <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2.5" value="2.5" step="0.5"> | Aktive Zeit: ca. 10 Min.</div>
+                        <img src="pad-krapao.jpg" alt="Pad Krapao" class="recipe-photo" onerror="this.style.display='none'">
+                        <table class="modernist">
+<thead><tr><th>ZUTATEN</th><th>AKTION</th></tr></thead>
+<tbody>
+<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Mushroom Sauce</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="8.3">33 g</span></span> <span class="ing-pct">8,3 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Soja hell</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="5.5">22 g</span></span> <span class="ing-pct">5,5 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Soja dunkel</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="1.5">6 g</span></span> <span class="ing-pct">1,5 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Zucker</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="1.0">4 g</span></span> <span class="ing-pct">1,0 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Wasser</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="7.5">30 g</span></span> <span class="ing-pct">7,5 %</span></span></div></td><td class="col-action">① In kleiner Schüssel glatt rühren.</td></tr>
+<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Knoblauchzehen</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.8">15 g</span></span> <span class="ing-pct">3,8 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Thai-Chilis</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="2.0">8 g</span></span> <span class="ing-pct">2,0 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Pflanzenöl</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.5">14 g</span></span> <span class="ing-pct">3,5 %</span></span></div></td><td class="col-action">② Knoblauch und Chilis zerstoßen. Wok erhitzen, Paste 20 Sek. anrösten.</td></tr>
+<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Rinderhackfleisch</strong></span><span class="ing-meta"><span class="ing-qty"><input type="number" class="base-input" data-base-percent="100" data-original-val="400" value="400"> g</span> <span class="ing-pct">100 %</span></span></div></td><td class="col-action">③ Zugeben, flach verteilen, anbräunen, dann krümelig braten.</td></tr>
+<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Würzsauce</strong></span><span class="ing-meta"><span class="ing-qty">v. o.</span> <span class="ing-pct">-</span></span></div></td><td class="col-action">④ Über das Fleisch geben, 1 Min. einkochen lassen.</td></tr>
+<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Thai-Basilikum</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="5.0">20 g</span></span> <span class="ing-pct">5,0 %</span></span></div></td><td class="col-action">⑤ Hitze aus. Basilikum 10 Sek. unterheben. Servieren.</td></tr>
+</tbody>
+</table>
+                        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:10px;">* (% des Gesamtgewichts: Hackfleisch)</p>
+                                            <p class="recipe-source"><strong>Quelle:</strong> López-Alt, J. Kenji, <em>The Wok: Recipes and Techniques</em>, W. W. Norton &amp; Company, 2022.</p>
+                    </div>
+
+                    
+
+                
+
+<div class="recipe-card" id="r-1-9" data-category="rind wok">
+                        <h3>8.11 Dan Dan Nudeln (Sichuan-Style) 🐂 🌶️</h3>
+                        <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2.5" value="2.5" step="0.5"></div>
+                        <img src="dan-dan-nudeln.jpg" alt="Dan Dan Nudeln" class="recipe-photo" onerror="this.style.display='none'">
+                        <table class="modernist">
+<thead><tr><th>ZUTATEN</th><th>AKTION</th></tr></thead>
+<tbody>
+<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Rinderhackfleisch</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="62.5">250 g</span></span> <span class="ing-pct">62,5 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Pflanzenöl</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.5">14 g</span></span> <span class="ing-pct">3,5 %</span></span></div></td><td class="col-action">① Im heißen Wok krümelig und kräftig braun anbraten.</td></tr>
+<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Knoblauch &amp; Ingwer</strong> (gehackt)</span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="2.5">10 g</span></span> <span class="ing-pct">2,5 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Ya Cai</strong> (Senfgemüse)</span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="12.5">50 g</span></span> <span class="ing-pct">12,5 %</span></span></div></td><td class="col-action">② Zugeben und 1 Minute mitbraten.</td></tr>
+<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Shaoxing-Reiswein</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.8">15 g</span></span> <span class="ing-pct">3,8 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Süße Bohnenpaste</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.8">15 g</span></span> <span class="ing-pct">3,8 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Soja dunkel</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="1.3">5 g</span></span> <span class="ing-pct">1,3 %</span></span></div></td><td class="col-action">③ Mit Reiswein ablöschen, Pasten einrühren. Fleisch (Saozi) beiseitestellen.</td></tr>
+<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Sesampaste</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="7.5">30 g</span></span> <span class="ing-pct">7,5 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Soja hell</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="11.3">45 g</span></span> <span class="ing-pct">11,3 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Reisessig</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.8">15 g</span></span> <span class="ing-pct">3,8 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Chili-Öl</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="15.0">60 g</span></span> <span class="ing-pct">15,0 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Sichuan-Pfeffer</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="0.8">3 g</span></span> <span class="ing-pct">0,8 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Zucker</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="1.0">4 g</span></span> <span class="ing-pct">1,0 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Knoblauch</strong> (gerieben)</span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="1.0">4 g</span></span> <span class="ing-pct">1,0 %</span></span></div></td><td class="col-action">④ In einer Schüssel zur Würzbasis verrühren.</td></tr>
+<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Nudelkochwasser</strong> (heiß)</span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="15.0">60 g</span></span> <span class="ing-pct">15,0 %</span></span></div></td><td class="col-action">⑤ Zur Basis geben, emulgieren und auf Schüsseln verteilen.</td></tr>
+<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Frische Weizennudeln</strong></span><span class="ing-meta"><span class="ing-qty"><input type="number" class="base-input" data-base-percent="100" data-original-val="400" value="400"> g</span> <span class="ing-pct">100 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Pak Choi</strong> (halbiert)</span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="25.0">100 g</span></span> <span class="ing-pct">25,0 %</span></span></div></td><td class="col-action">⑥ Nudeln garen, Pak Choi in der letzten Minute mitkochen. Abgießen.</td></tr>
+<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Frühlingszwiebeln</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.8">15 g</span></span> <span class="ing-pct">3,8 %</span></span></div></td><td class="col-action">⑦ Nudeln auf Sauce geben, mit Fleisch (③) und Zwiebeln toppen.</td></tr>
+</tbody>
+</table>
+                        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:10px;">* (% des Gesamtgewichts: Nudeln)</p>
+                                            <p class="recipe-source"><strong>Quelle:</strong> Dunlop, Fuchsia, <em>The Food of Sichuan</em>, Bloomsbury Publishing, 2019.</p>
+                    </div>
+
+                    
+
+                
+
+<div class="recipe-card" id="r-1-10" data-category="rind wok">
+                        <h3>8.12 Mapo Tofu 🐂 🌶️</h3>
+                        <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2.5" value="2.5" step="0.5"></div>
+                        <img src="mapo-tofu.jpg" alt="Mapo Tofu" class="recipe-photo" onerror="this.style.display='none'">
+                        <table class="modernist">
+<thead><tr><th>ZUTATEN</th><th>AKTION</th></tr></thead>
+<tbody>
+<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Rinderhackfleisch</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="50.0">200 g</span></span> <span class="ing-pct">50,0 %</span></span></div></td><td class="col-action">① Im heißen Wok kräftig krümelig anbraten.</td></tr>
+<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Doubanjiang</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="7.5">30 g</span></span> <span class="ing-pct">7,5 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Douchi</strong> (schwarze Bohnen)</span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.8">15 g</span></span> <span class="ing-pct">3,8 %</span></span></div></td><td class="col-action">② Zugeben und rühren, bis sich das Öl tiefrot färbt.</td></tr>
+<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Knoblauch &amp; Ingwer</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.8">15 g</span></span> <span class="ing-pct">3,8 %</span></span></div></td><td class="col-action">③ Zugeben und 30 Sekunden mitdünsten.</td></tr>
+<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Hühnerbrühe</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="50.0">200 g</span></span> <span class="ing-pct">50,0 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Soja hell</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.8">15 g</span></span> <span class="ing-pct">3,8 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Zucker</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="1.0">4 g</span></span> <span class="ing-pct">1,0 %</span></span></div></td><td class="col-action">④ Ablöschen und einrühren.</td></tr>
+<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Tofu</strong> (gewürfelt, vorab gewässert)</span><span class="ing-meta"><span class="ing-qty"><input type="number" class="base-input" data-base-percent="100" data-original-val="400" value="400"> g</span> <span class="ing-pct">100 %</span></span></div></td><td class="col-action">⑤ Hineingleiten lassen. 3-4 Min. sanft köcheln (nicht rühren!).</td></tr>
+<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Speisestärke</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.8">15 g</span></span> <span class="ing-pct">3,8 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Wasser</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="11.3">45 g</span></span> <span class="ing-pct">11,3 %</span></span></div></td><td class="col-action">⑥ Glatt rühren, schrittweise zugeben bis Sauce sämig bindet.</td></tr>
+<tr class="step-row"><td class="col-ingredients"><div class="ing-item ing-item-first"><span class="ing-label"><strong>Sichuan-Pfeffer</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="1.0">4 g</span></span> <span class="ing-pct">1,0 %</span></span></div><div class="ing-item"><span class="ing-label"><strong>Frühlingszwiebeln</strong></span><span class="ing-meta"><span class="ing-qty"><span class="calc-val" data-percent="3.8">15 g</span></span> <span class="ing-pct">3,8 %</span></span></div></td><td class="col-action">⑦ Anrichten, bestreuen und sofort servieren.</td></tr>
+</tbody>
+</table>
+                                            <p class="recipe-source"><strong>Quelle:</strong> Dunlop, Fuchsia, <em>The Food of Sichuan</em>, Bloomsbury Publishing, 2019.</p>
+                    </div>
+
+                    
+
+                
+
 <div class="recipe-card" id="r-1-11" data-category="rind wok">
-                        <h3>8.12 Sichuan-Style Grüne Bohnen (Gan Bian Si Ji Dou) 🐂 🌶️</h3>
+                        <h3>8.13 Sichuan-Style Grüne Bohnen (Gan Bian Si Ji Dou) 🐂 🌶️</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2.5" value="2.5" step="0.5"></div>
                         <img src="sichuan-bohnen.jpg" alt="Sichuan Bohnen" class="recipe-photo" onerror="this.style.display='none'">
                         <table class="modernist">
@@ -2189,7 +2217,7 @@
                 
 
 <div class="recipe-card" id="r-1-12" data-category="rind wok">
-                        <h3>8.13 Sweet &amp; Sour Beef Wok 🐂 🍍</h3>
+                        <h3>8.14 Sweet &amp; Sour Beef Wok 🐂 🍍</h3>
                         <div class="recipe-meta">Portionen: <input type="number" class="portion-input" data-base-portions="2" value="2" step="0.5"> | Aktive Zeit: ca. 15 Min.</div>
                         <img src="sweet-sour-beef.jpg" alt="Sweet &amp; Sour Beef Wok" class="recipe-photo" onerror="this.style.display='none'">
                         <table class="modernist">
@@ -3031,17 +3059,7 @@
 
         function startApp() {
             document.getElementById('cookbook-content').scrollIntoView({behavior: 'smooth'});
-            startRandomInitialPlayback();
         }
-
-        document.addEventListener('click', function(e) {
-            if (e.target.closest('#mixtape-player-dock') || e.target.closest('.landing-page')) {
-                return;
-            }
-            if (e.target.closest('.recipe-card') || e.target.closest('aside a[href^="#"]')) {
-                startRandomInitialPlayback();
-            }
-        });
 
         // Originale Rezept-Berechnungslogik
         document.addEventListener('input', function(e) {
@@ -3151,7 +3169,10 @@
             let visibleTotal = 0;
 
             document.querySelectorAll('.recipe-card').forEach(card => {
-                const show = filtersArray.includes('all') || filtersArray.every(f => matchesSingleFilter(card, f));
+                const searchInput = document.getElementById('recipe-search-input');
+                const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+                const matchesSearch = !q || (card.innerText || '').toLowerCase().includes(q);
+                const show = matchesSearch && (filtersArray.includes('all') || filtersArray.every(f => matchesSingleFilter(card, f)));
                 card.style.display = show ? '' : 'none';
                 if (show) visibleTotal++;
             });
@@ -3235,6 +3256,10 @@
                     activeFilters.delete(filter);
                 } else {
                     if (filter === 'spicy') activeFilters.delete('mild');
+                    const nationalityFilters = ['bayrisch', 'italienisch', 'franzoesisch', 'mexikanisch', 'indisch', 'international'];
+                    if (nationalityFilters.includes(filter)) {
+                        nationalityFilters.forEach(nat => activeFilters.delete(nat));
+                    }
                     if (filter === 'mild') activeFilters.delete('spicy');
                     activeFilters.add(filter);
                 }
@@ -3251,6 +3276,13 @@
                 toggleRecipeFilter(filter);
             });
         });
+
+        const recipeSearchEl = document.getElementById('recipe-search-input');
+        if (recipeSearchEl) {
+            recipeSearchEl.addEventListener('input', function() {
+                applyRecipeFilters();
+            });
+        }
     </script>
 
     <!-- Rezept-Teilen- & Anker-Unterstützung -->
