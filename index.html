@@ -716,6 +716,68 @@
             font-style: italic;
         }
 
+
+        /* Mehrfach-Auswahlmodus im Inhaltsverzeichnis */
+        .toc-multiselect-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.85rem;
+            padding: 0.5rem;
+            background: rgba(5, 11, 20, 0.55);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+        .toc-ms-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--accent-copper);
+            color: var(--accent-gold-light);
+            padding: 0.3rem 0.62rem;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .toc-ms-btn:hover {
+            background: rgba(200, 125, 85, 0.24);
+            border-color: var(--accent-gold);
+        }
+        .toc-ms-btn.active {
+            background: var(--accent-copper);
+            color: #050b14;
+            font-weight: 700;
+            border-color: var(--accent-gold-light);
+        }
+        .toc-ms-btn.primary {
+            background: var(--accent-gold);
+            color: #050b14;
+            font-weight: 700;
+            border-color: var(--accent-gold-light);
+        }
+        .toc-ms-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        #inhaltsverzeichnis.ms-active li a[href^="#r-"] {
+            display: inline-flex;
+            align-items: flex-start;
+            gap: 0.45rem;
+        }
+        .toc-recipe-cb {
+            display: none;
+            margin-top: 0.22rem;
+            accent-color: var(--accent-copper);
+            cursor: pointer;
+            width: 15px;
+            height: 15px;
+            flex: 0 0 auto;
+        }
+        #inhaltsverzeichnis.ms-active .toc-recipe-cb {
+            display: inline-block;
+        }
+
         .nautilus-emoji {
             display: inline-block;
             height: 1.35em;
@@ -751,6 +813,12 @@
             </div>
             <div class="sl-modal-body">
                 <div id="sl-recipes-chips" class="sl-recipes-chips"></div>
+                <div style="display:flex; gap:0.45rem; margin-bottom:0.85rem; flex-wrap:wrap;">
+                    <select id="sl-recipe-select" class="recipe-search-input" style="flex:1 1 240px; width:auto;" aria-label="Rezept zur Sammelliste hinzufügen">
+                        <option value="">Rezept zur Sammelliste hinzufügen…</option>
+                    </select>
+                    <button type="button" id="sl-add-selected-btn" class="share-btn">+ Hinzufügen</button>
+                </div>
                 <div class="sl-controls">
                     <label style="cursor:pointer; display:inline-flex; align-items:center; gap:0.4rem;">
                         <input type="checkbox" id="sl-hide-pantry"> Basis-Vorrat (Salz, Pfeffer, Wasser) ausblenden
@@ -838,6 +906,11 @@
                     <button type="button" class="filter-btn" data-filter="fermentation">🫧 Fermentation</button>
                     <button type="button" class="filter-btn" data-filter="backen">🥐 Backen</button>
                     <button type="button" class="filter-btn" data-filter="pasta">🍝 Pasta</button>
+                </div>
+                <div id="toc-multiselect-bar" class="toc-multiselect-bar" aria-label="Mehrfachauswahl für Einkaufsliste">
+                    <button type="button" id="toc-ms-toggle-btn" class="toc-ms-btn">☑️ Mehrfachauswahl</button>
+                    <button type="button" id="toc-ms-add-btn" class="toc-ms-btn primary" style="display:none;" disabled>+ Zur Einkaufsliste (0)</button>
+                    <button type="button" id="toc-ms-clear-btn" class="toc-ms-btn" style="display:none;">Auswahl aufheben</button>
                 </div>
                 <ul>
 <li><a href="#kapitel-bayrisch">1. Bayrisch &amp; Alpenländisch</a><ul>
@@ -2917,7 +2990,7 @@
 </div>
 </section>
 
-<footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.77</span></footer>
+<footer>Capt. Nemo cooking 20,000 leagues below • Digitale Rezeptsammlung (Modernist Layout) <span style="color:var(--accent-gold);">v6.79</span></footer>
     </div>
     
     <!-- PWA Service Worker Start -->
@@ -4074,6 +4147,19 @@
             if (!chipsEl || !listEl || !emptyEl) return;
 
             chipsEl.innerHTML = '';
+            const sel = document.getElementById('sl-recipe-select');
+            if (sel && sel.options.length <= 1) {
+                document.querySelectorAll('.recipe-card').forEach(card => {
+                    if (!card.id) return;
+                    const h3 = card.querySelector('h3');
+                    const label = h3 ? cleanText(h3.innerText.replace(/[▶▼]/g, '')) : card.id;
+                    const opt = document.createElement('option');
+                    opt.value = card.id;
+                    opt.textContent = label;
+                    sel.appendChild(opt);
+                });
+            }
+
             state.recipes.forEach(r => {
                 const chip = document.createElement('span');
                 chip.className = 'sl-chip';
@@ -4155,8 +4241,7 @@
                     : item.rawQty;
                 lines.push('- [ ] ' + item.name + ': ' + qtyStr);
             });
-            return lines.join('
-');
+            return lines.join('\n');
         }
 
         function injectButtons() {
@@ -4199,10 +4284,94 @@
             });
         }
 
+
+        function initTocMultiSelect() {
+            const aside = document.getElementById('inhaltsverzeichnis');
+            const toggleBtn = document.getElementById('toc-ms-toggle-btn');
+            const addBtn = document.getElementById('toc-ms-add-btn');
+            const clearBtn = document.getElementById('toc-ms-clear-btn');
+            if (!aside || !toggleBtn || !addBtn || !clearBtn) return;
+
+            const checkboxes = [];
+            aside.querySelectorAll('a[href^="#r-"]').forEach(link => {
+                const li = link.parentElement;
+                if (!li || li.querySelector('.toc-recipe-cb')) return;
+                const rid = (link.getAttribute('href') || '').replace(/^#/, '');
+                if (!rid) return;
+
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.className = 'toc-recipe-cb';
+                cb.setAttribute('data-recipe-id', rid);
+                cb.setAttribute('aria-label', 'Rezept auswählen: ' + link.textContent.trim());
+
+                const wrap = document.createElement('span');
+                wrap.style.display = 'inline-flex';
+                wrap.style.alignItems = 'flex-start';
+                wrap.style.gap = '0.4rem';
+                li.insertBefore(wrap, link);
+                wrap.appendChild(cb);
+                wrap.appendChild(link);
+
+                cb.addEventListener('change', updateMsCount);
+                link.addEventListener('click', (e) => {
+                    if (aside.classList.contains('ms-active')) {
+                        e.preventDefault();
+                        cb.checked = !cb.checked;
+                        updateMsCount();
+                    }
+                });
+                checkboxes.push(cb);
+            });
+
+            function updateMsCount() {
+                const count = checkboxes.filter(c => c.checked).length;
+                addBtn.textContent = '+ Zur Einkaufsliste (' + count + ')';
+                addBtn.disabled = count === 0;
+            }
+
+            toggleBtn.addEventListener('click', () => {
+                const active = aside.classList.toggle('ms-active');
+                toggleBtn.classList.toggle('active', active);
+                toggleBtn.textContent = active ? '✕ Auswahl beenden' : '☑️ Mehrfachauswahl';
+                addBtn.style.display = active ? 'inline-block' : 'none';
+                clearBtn.style.display = active ? 'inline-block' : 'none';
+                updateMsCount();
+            });
+
+            clearBtn.addEventListener('click', () => {
+                checkboxes.forEach(c => { c.checked = false; });
+                updateMsCount();
+            });
+
+            addBtn.addEventListener('click', () => {
+                let addedCount = 0;
+                checkboxes.forEach(c => {
+                    if (!c.checked) return;
+                    const rid = c.getAttribute('data-recipe-id');
+                    const card = rid ? document.getElementById(rid) : null;
+                    if (card && !state.recipes.some(r => r.id === rid)) {
+                        state.recipes.push(extractRecipeData(card));
+                        addedCount++;
+                    }
+                    c.checked = false;
+                });
+                if (addedCount > 0) {
+                    saveState();
+                    updateBadgeAndButtons();
+                    renderModal();
+                    document.getElementById('sl-modal-backdrop')?.classList.add('open');
+                    setStatus(addedCount + (addedCount === 1 ? ' Rezept hinzugefügt' : ' Rezepte hinzugefügt'));
+                }
+                updateMsCount();
+            });
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             loadState();
             injectButtons();
             updateBadgeAndButtons();
+            initTocMultiSelect();
 
             const backdrop = document.getElementById('sl-modal-backdrop');
             document.getElementById('floating-cart-btn')?.addEventListener('click', () => {
@@ -4216,6 +4385,20 @@
                 if (e.target === backdrop) backdrop.classList.remove('open');
             });
             document.getElementById('sl-hide-pantry')?.addEventListener('change', renderModal);
+            document.getElementById('sl-add-selected-btn')?.addEventListener('click', () => {
+                const sel = document.getElementById('sl-recipe-select');
+                const rid = sel ? sel.value : '';
+                if (!rid) return;
+                const card = document.getElementById(rid);
+                if (!card) return;
+                if (!state.recipes.some(r => r.id === rid)) {
+                    state.recipes.push(extractRecipeData(card));
+                    saveState();
+                    updateBadgeAndButtons();
+                    renderModal();
+                    setStatus('Rezept hinzugefügt');
+                }
+            });
             document.getElementById('sl-clear-btn')?.addEventListener('click', () => {
                 state = { recipes: [], checked: {} };
                 saveState();
